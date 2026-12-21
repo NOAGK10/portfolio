@@ -44,9 +44,9 @@ function heroFrame() {
   const H = innerHeight, Wd = heroPin.clientWidth, p = cl(scrollY / (hero.offsetHeight - H));
   const s = ease(p / .34), z = ease((p - .4) / .36), fs = parseFloat(getComputedStyle(slot).fontSize);
   const right = slot.parentElement.getBoundingClientRect(), maxW = Math.max(1, slot.getBoundingClientRect().right - Wd * .06) / fs;
-  slot.style.width = mix(.6, Math.max(.6, Math.min(maxW, 5)), s) + "em";
-  const r = slot.getBoundingClientRect(), t = fs * .115 * (1 + z * 2), top = heroPin.getBoundingClientRect().top;
-  mem.style.cssText = `left:${mix(r.left, -t * 1.5, z)}px;top:${mix(r.top - top, -t * 1.5, z)}px;width:${mix(r.width, Wd + t * 3, z)}px;height:${mix(r.height, H + t * 3, z)}px;border-width:${t}px;--fill:${ease((p - .2) / .3)}`;
+  slot.style.width = mix(.539, Math.max(.539, Math.min(maxW, 5)), s) + "em";
+  const r = slot.getBoundingClientRect(), t = fs * .15 * (1 + z * 1.4), top = heroPin.getBoundingClientRect().top;
+  mem.style.cssText = `left:${mix(r.left, -t * 1.5, z)}px;top:${mix(r.top - top, -t * 1.5, z)}px;width:${mix(r.width, Wd + t * 3, z)}px;height:${mix(r.height, H + t * 3, z)}px;border-width:${t * .887}px ${t}px;--fill:${ease((p - .2) / .3)}`;
   $("#logo").style.opacity = $("#slogan").style.opacity = 1 - cl((p - .45) / .2);
   const q = ease((p - .72) / .12); $("#through").style.cssText = `opacity:${q};transform:translateY(${(1 - q) * 40}px)`;
 }
@@ -69,8 +69,12 @@ scenes.forEach(s => s.stop.onclick = () => goTo(s, s.el.classList.contains("drea
 
 /* ---------- תיק עבודות ---------- */
 const box_ = $("#case"), site = $("#site");
-const work = w => `<article class="work${w.img ? "" : " plain"}">${w.img ? `<img src="../images/${w.img}.jpg" alt="צילום מסך: ${w.t}">` : ""}
-  <div><h3>${w.t}</h3><p>${w.d}</p>${w.link ? `<a href="${w.link}" target="_blank" rel="noopener">${w.link.includes("youtube") ? "לצפייה בסרטון" : "לאתר החי"}</a>` : ""}</div></article>`;
+const work = w => {
+  const go = w.link ? `href="${w.link}" target="_blank" rel="noopener"` : "", pic = w.img ? `<img src="../images/${w.img}.jpg" alt="צילום מסך: ${w.t}">` : `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg>`, cls = `shot${w.img ? "" : " plain"}`;
+  return `<article class="work">${go ? `<a class="${cls}" ${go} tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="${cls}">${pic}</div>`}
+  <div><h3>${w.t}</h3><p>${w.d}</p>${go ? `<a class="live" ${go}>${w.link.includes("youtube") ? "לצפייה בסרטון" : "לאתר החי"}</a>` : ""}</div></article>`;
+};
+const works = l => `<div class="works${l.length === 1 ? " one" : ""}" style="${l.length === 3 ? "--n:var(--three,3)" : ""}">${l.map(work).join("")}</div>`;
 const stage = () => `<div class="stage">${[2, 1, 0, -1, -2].map((a, i) => `<button class="lamp${i % 2 ? "" : " on"}" style="--a:${a * 9}deg" aria-pressed="${i % 2 === 0}" aria-label="פנס ${i + 1}"></button>`).join("")}</div>`;
 let from = null, was = 0;
 function route() {
@@ -83,8 +87,8 @@ function route() {
     from?.focus({ preventScroll: true }); return;
   }
   was = i; const r = room(SCENES[i].id), n = SCENES[(i + 1) % SCENES.length]; from = scenes[i].el.querySelector(".go");
-  box_.innerHTML = `<header><a class="back" href="#back">חזרה לחלום</a></header>
-    <h2 id="caseTitle" tabindex="-1">${r.name}<i></i></h2><p class="lead">${r.lead}</p>${r.stage ? stage() : r.works.map(work).join("")}
+  box_.innerHTML = `<header class="bar"><a class="back" href="#back">חזרה לחלום</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></header>
+    <div class="head"><h2 id="caseTitle" tabindex="-1">${r.name}</h2><p class="lead">${r.lead}</p></div>${r.stage ? stage() : works(r.works)}
     <footer><a href="https://wa.me/972548569820" target="_blank" rel="noopener">יש לכם חלום? דברו איתי</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></footer>`;
   box_.hidden = false; box_.scrollTop = 0; box_.offsetWidth; box_.classList.add("open"); site.inert = true; document.documentElement.style.overflow = "hidden";
   $("#caseTitle").focus({ preventScroll: true });

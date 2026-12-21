@@ -68,7 +68,7 @@ function sky(cam, ox, oy, now, dim) {
     if (prev) { g.globalAlpha = cl((cam + 5200 - q) / 1800) * dim; g.lineWidth = cl(5 * s, .8, 11); g.beginPath(); g.moveTo(...prev); g.lineTo(X, Y); g.stroke(); } prev = [X, Y];
   }
   const s = P / Math.max(30, P + END - cam), k = Math.max(9, 130 * s) * (calm ? 1 : 1 + Math.sin(now / 500) * .05);
-  g.globalAlpha = cl((dim - .3) / .7); g.fillStyle = "#f4846e"; g.beginPath(); g.roundRect(-ox * s - k / 2, -oy * s - k / 2, k, k, k * .12); g.fill();
+  g.globalAlpha = cl((dim - .3) / .7); g.fillStyle = "#f4846e"; g.beginPath(); g.arc(-ox * s, -oy * s, k / 2, 0, 7); g.fill();
 }
 
 /* ---------- ציר הזמן ---------- */
@@ -118,7 +118,7 @@ function frame(now) {
   document.body.classList.toggle("dreaming", !awake && y < T.land + H * .1); document.body.classList.toggle("shut", o < .3);
   /* הנקודה הופכת לזריחה */
   const w = sm((y - T.land - H * .1) / (H * .45)); wake.style.visibility = w > 0 ? "visible" : "hidden"; wake.style.setProperty("--p", sm((y - T.land - H * .4) / (H * .35)));
-  const hs = 60 * (1 - w); wake.style.clipPath = `inset(${(H / 2 - hs) * (1 - w)}px ${(W / 2 - hs) * (1 - w)}px)`;
+  wake.style.clipPath = `circle(${mix(60, Math.hypot(W, H) * .56, w)}px)`;
   document.body.classList.toggle("warm", (o < .8 && o >= .3) || w > .75);
   const min = Math.round(480 * cl((y - T.shutB) / (T.poster - T.shutB))), h = (22 + Math.floor(min / 60)) % 24;
   $("#hh").textContent = String(h).padStart(2, "0"); $("#mm").textContent = String(min % 60).padStart(2, "0");
