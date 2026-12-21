@@ -1,0 +1,314 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נגה ברק · דרכון צילום</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="אתר דוגמא לצלמת מסעות: דרכון שמדפדפים בו, חותמות כניסה, ויזות כחבילות וכרטיס עלייה למטוס.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;700;900&family=Heebo:wght@300;400;600&family=Rubik+Dirt&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: a passport on a map-covered desk. The booklet flips page by page; below it, visas (packages) and a boarding pass (contact). */
+:root{
+  --desk:#1b2a31; --contour:rgba(214,196,150,.07); --navy:#1c2848; --gold:#d3ad5c; --page:#f4eedf; --page2:#e9e1cc;
+  --ink:#1f2430; --mute:#6b6a64; --red:#c3343e; --violet:#5a3e9e; --green:#2f7d4f; --blue:#2a56aa;
+  --serif:'Noto Serif Hebrew',Georgia,serif; --sans:'Heebo',system-ui,sans-serif; --stamp:'Rubik Dirt','Heebo',sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark; direction:rtl;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{color:#efe8d8;font:300 17px/1.65 var(--sans);overflow-x:hidden;
+  background:
+    repeating-radial-gradient(circle at 18% 22%,transparent 0 22px,var(--contour) 22px 23px),
+    repeating-radial-gradient(circle at 82% 70%,transparent 0 30px,var(--contour) 30px 31px),
+    repeating-radial-gradient(circle at 60% 10%,transparent 0 18px,var(--contour) 18px 19px),
+    var(--desk)}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* top */
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.brand{font:900 24px var(--serif);color:#efe8d8;text-decoration:none}
+.brand small{display:block;font:400 11px var(--mono);letter-spacing:.25em;color:var(--gold)}
+.top nav{display:flex;gap:24px;font-size:15px}
+.top nav a{color:#cfc6b2;text-decoration:none}
+.top nav a:hover{color:var(--gold)}
+@media (max-width:760px){.top nav{display:none}}
+
+/* intro line */
+.lead{text-align:center;padding-block:10px 26px}
+.lead h1{font:900 clamp(34px,4.6vw,62px)/1.05 var(--serif);text-wrap:balance}
+.lead p{color:#bdb5a2;margin-top:10px}
+
+/* the booklet */
+.stage{perspective:2400px;display:grid;justify-items:center;padding-block:10px 20px}
+.book{--ph:min(74vh,640px);--pw:calc(var(--ph) * .7);position:relative;width:calc(var(--pw) * 2);height:var(--ph);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.leaf{position:absolute;top:0;left:0;width:50%;height:100%;transform-origin:right center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.55,.05,.25,1)}
+.leaf.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;container-type:size;border-radius:4px 0 0 4px}
+.face.back{transform:rotateY(180deg);border-radius:0 4px 4px 0}
+.pg{background:
+    repeating-radial-gradient(circle at 30% 35%,transparent 0 5px,rgba(42,120,130,.06) 5px 6px),
+    repeating-linear-gradient(60deg,transparent 0 9px,rgba(195,52,62,.035) 9px 10px),
+    var(--page);color:var(--ink)}
+.face.front.pg{box-shadow:inset -18px 0 26px -14px rgba(0,0,0,.35)}
+.face.back.pg{box-shadow:inset 18px 0 26px -14px rgba(0,0,0,.35)}
+.pnum{position:absolute;bottom:3cqh;font:400 2.6cqw var(--mono);color:var(--mute)}
+.front .pnum{left:6cqw}.back .pnum{right:6cqw}
+.pin{position:absolute;inset:7cqw 8cqw 9cqw}
+
+/* cover */
+.cover{background:radial-gradient(120% 90% at 30% 20%,#26345c,var(--navy) 60%,#141d36);color:var(--gold);display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset -6px 0 0 rgba(0,0,0,.25)}
+.cover .in{display:grid;gap:4cqh;justify-items:center}
+.cover .rep{font:700 5.4cqw var(--serif);letter-spacing:.04em}
+.cover .rep small{display:block;font:400 3cqw var(--mono);letter-spacing:.3em;margin-top:1cqh}
+.cover svg{width:34cqw;height:34cqw}
+.cover .pp{font:900 9cqw/1 var(--serif)}
+.cover .pp small{display:block;font:400 3.4cqw var(--mono);letter-spacing:.35em;margin-top:2cqh}
+.cover .chip{width:9cqw;height:6cqw;border:1px solid var(--gold);border-radius:1cqw;opacity:.8}
+.backcover{background:radial-gradient(120% 90% at 70% 80%,#26345c,var(--navy) 60%,#141d36);color:var(--gold);display:grid;place-items:center;text-align:center}
+.backcover .in{display:grid;gap:3cqh;padding:10cqw}
+.backcover b{font:900 7cqw/1.1 var(--serif)}
+.backcover p{font:300 3.6cqw var(--sans);color:#d9cfae}
+.backcover a{font:600 3.8cqw var(--sans);color:var(--navy);background:var(--gold);padding:2cqh 6cqw;border-radius:40px;text-decoration:none;justify-self:center}
+
+/* data page */
+.data h3{font:700 4.4cqw var(--serif);display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(0,0,0,.2);padding-bottom:1.6cqh}
+.data h3 small{font:400 2.6cqw var(--mono);letter-spacing:.2em;color:var(--mute)}
+.data .row{display:grid;grid-template-columns:36cqw 1fr;gap:5cqw;margin-top:4cqh}
+.data .ph{aspect-ratio:3/4;border:1px solid rgba(0,0,0,.25);overflow:hidden;filter:grayscale(1) contrast(1.1);position:relative}
+.data .ph img{width:100%;height:100%;object-fit:cover}
+.data .ph::after{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 70% 30%,transparent 0 3px,rgba(42,120,130,.18) 3px 4px)}
+.data dl{display:grid;gap:1.6cqh}
+.data dt{font:400 2.3cqw var(--mono);letter-spacing:.12em;color:var(--mute)}
+.data dd{font:600 3.6cqw var(--sans)}
+.data .joke{font:300 2.7cqw/1.4 var(--sans);color:var(--mute);margin-top:2cqh}
+.data .sig{font:400 7cqw var(--stamp);color:var(--blue);transform:rotate(-6deg);margin-top:2cqh}
+.mrz{position:absolute;inset:auto 0 0 0;padding:3cqh 6cqw 4cqh;background:rgba(255,255,255,.55);font:600 3.05cqw/1.5 var(--mono);letter-spacing:.06em;direction:ltr;text-align:left;white-space:pre;overflow:hidden;color:#222}
+
+/* intro page */
+.intro h3{font:900 7.4cqw/1.05 var(--serif)}
+.intro p{font:300 3.5cqw/1.55 var(--sans);margin-top:3cqh}
+.toc{list-style:none;margin-top:4cqh;display:grid;gap:1.2cqh}
+.toc button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;font:400 3.4cqw var(--sans);border-bottom:1px dotted rgba(0,0,0,.35);padding-bottom:.6cqh;text-align:right}
+.toc button:hover{color:var(--red)}
+.toc span{font:400 2.8cqw var(--mono);color:var(--mute)}
+
+/* stamps page */
+.stamps{position:absolute;inset:0}
+.st{position:absolute;display:grid;place-items:center;text-align:center;color:var(--c);border:.7cqw solid var(--c);mix-blend-mode:multiply;opacity:.88;padding:2.4cqw 3.6cqw;font:400 3cqw/1.15 var(--stamp);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.st b{display:block;font-size:6.6cqw;line-height:1}
+.st i{display:block;font:600 2.4cqw var(--mono);font-style:normal;letter-spacing:.12em;margin-top:.8cqh}
+.st.circle{border-radius:50%;width:38cqw;height:38cqw;outline:.4cqw solid var(--c);outline-offset:-2.6cqw}
+.st.rect{border-radius:2cqw}
+.st.oval{border-radius:50%/40%;width:46cqw;height:28cqw}
+.st.dbl{border-style:double;border-width:1.2cqw}
+.stamped .st{animation:thump .45s cubic-bezier(.2,1.6,.4,1) both}
+.stamped .st:nth-child(2){animation-delay:.18s}.stamped .st:nth-child(3){animation-delay:.32s}
+@keyframes thump{from{transform:var(--r) scale(1.9);opacity:0}to{transform:var(--r) scale(1)}}
+.st{transform:var(--r)}
+.diary{position:absolute;inset:auto 8cqw 10cqh 8cqw;font:300 3.3cqw/1.55 var(--sans)}
+.diary b{display:block;font:700 2.5cqw var(--mono);letter-spacing:.2em;color:var(--mute);margin-bottom:1cqh}
+.diary .exif{font:400 2.6cqw var(--mono);color:var(--mute);margin-top:1.4cqh;direction:ltr;text-align:right}
+
+/* photo page */
+.photo .pic{position:absolute;inset:9cqw 8cqw 26cqh;background:#fff;padding:2.2cqw 2.2cqw 7cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.25);transform:rotate(var(--r))}
+.photo .pic img{width:100%;height:100%;object-fit:cover}
+.photo .pic::before,.photo .pic::after{content:'';position:absolute;width:20cqw;height:5cqw;background:rgba(240,220,160,.65);top:-2cqw}
+.photo .pic::before{right:-4cqw;transform:rotate(30deg)}.photo .pic::after{left:-4cqw;transform:rotate(-30deg)}
+.photo .cap{position:absolute;inset:auto 8cqw 11cqh 8cqw;display:flex;justify-content:space-between;align-items:baseline;gap:3cqw}
+.photo .cap b{font:900 5.4cqw var(--serif)}
+.photo .cap span{font:400 2.6cqw var(--mono);color:var(--mute);direction:ltr;white-space:nowrap}
+
+/* controls */
+.ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;font:400 13px var(--mono);letter-spacing:.1em;color:#cfc6b2}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(211,173,92,.5);color:var(--gold);font-size:20px;transition:background .3s}
+.ctrl button:hover{background:rgba(211,173,92,.15)}
+.ctrl button:disabled{opacity:.3;cursor:default}
+.hint{text-align:center;font-size:13px;color:#8f8a7c;margin-top:8px}
+
+/* flat list on phones */
+.flat{display:none;gap:18px;justify-items:center}
+.flat .face{position:relative;inset:auto;width:min(100%,420px);aspect-ratio:.7;transform:none;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+@media (max-width:720px){.stage,.ctrl,.hint{display:none}.flat{display:grid}}
+
+/* visas */
+.sec{padding-block:clamp(90px,14vh,150px)}
+.sec-h{text-align:center;margin-bottom:50px}
+.sec-h .k{font:600 12px var(--mono);letter-spacing:.3em;color:var(--gold)}
+.sec-h h2{font:900 clamp(40px,5.4vw,76px)/1.05 var(--serif);margin-top:10px;text-wrap:balance}
+.sec-h p{color:#bdb5a2;max-width:56ch;margin:12px auto 0}
+.visas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.visa{position:relative;background:repeating-radial-gradient(circle at 80% 20%,transparent 0 4px,rgba(42,120,130,.07) 4px 5px),var(--page);color:var(--ink);padding:26px 24px 24px;border-radius:6px;display:grid;gap:10px;align-content:start;min-width:0;
+  -webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.visa .vt{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--mono);letter-spacing:.2em;color:var(--mute);border-bottom:1px solid rgba(0,0,0,.15);padding-bottom:8px}
+.visa h3{font:900 34px/1.1 var(--serif)}
+.visa p{color:#4a4a48;font-size:16px}
+.visa ul{list-style:none;display:grid;gap:4px;font-size:15px}
+.visa li::before{content:'✈ ';color:var(--c)}
+.visa .pr{display:flex;justify-content:space-between;align-items:end;margin-top:8px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.25)}
+.visa .pr b{font:900 32px var(--serif);font-variant-numeric:tabular-nums}
+.visa .seal{width:74px;height:74px;border-radius:50%;border:3px double var(--c);color:var(--c);display:grid;place-items:center;font:400 13px/1.1 var(--stamp);text-align:center;transform:rotate(-14deg);mix-blend-mode:multiply}
+@media (max-width:900px){.visas{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
+
+/* boarding pass */
+.pass{display:grid;grid-template-columns:1fr 250px;max-width:960px;margin-inline:auto;background:#fbf8f1;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.pass .band{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 26px;background:var(--navy);color:var(--gold);font:600 13px var(--mono);letter-spacing:.2em}
+.pass .band b{font:900 20px var(--serif);letter-spacing:0}
+.pass form{padding:26px;display:grid;gap:16px;min-width:0}
+.route{display:flex;align-items:center;gap:16px}
+.route div{display:grid}
+.route small{font:600 11px var(--mono);letter-spacing:.2em;color:var(--mute)}
+.route strong{font:900 clamp(26px,3vw,38px)/1.1 var(--serif)}
+.route .line{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);position:relative}
+.route .line::after{content:'✈';position:absolute;left:50%;top:-14px;font-size:20px;transform:translateX(-50%) scaleX(-1)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pass label{display:grid;gap:4px;font:600 11px var(--mono);letter-spacing:.15em;color:var(--mute)}
+.pass input,.pass select,.pass textarea{font:400 17px var(--sans);color:var(--ink);background:#f1ece0;border:1px solid transparent;border-bottom:2px solid var(--ink);padding:9px 10px;width:100%;border-radius:0}
+.pass textarea{min-height:70px;resize:vertical}
+.board{justify-self:start;padding:13px 30px;border-radius:40px;background:var(--red);color:#fff;font:600 16px var(--sans)}
+.board:hover{background:#a52832}
+.stub{border-right:2px dashed rgba(0,0,0,.25);padding:26px 22px;display:grid;gap:14px;align-content:start;position:relative}
+.stub div{display:grid}
+.stub small{font:600 11px var(--mono);letter-spacing:.2em;color:var(--mute)}
+.stub strong{font:900 24px var(--serif)}
+.bars{height:64px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 8px,var(--ink) 8px 9px,transparent 9px 12px)}
+.ok{display:none;position:absolute;inset:0;place-items:center;pointer-events:none}
+.ok span{border:5px solid var(--green);color:var(--green);font:400 34px/1 var(--stamp);padding:10px 18px;transform:rotate(-14deg);background:rgba(251,248,241,.9);text-align:center}
+.ok span small{display:block;font:600 11px var(--sans);margin-top:6px}
+.pass.sent .ok{display:grid;animation:thump2 .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes thump2{from{transform:scale(1.8);opacity:0}}
+.reach{text-align:center;margin-top:30px;font:400 14px var(--mono);color:#bdb5a2;direction:ltr}
+@media (max-width:760px){.pass{grid-template-columns:1fr}.stub{border-right:0;border-top:2px dashed rgba(0,0,0,.25);grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-block:30px 40px;border-top:1px solid rgba(211,173,92,.2);font:400 12px var(--mono);letter-spacing:.1em;color:#8f8a7c}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">נגה ברק<small>TRAVEL PHOTOGRAPHER</small></a>
+  <nav><a href="#top">הדרכון</a><a href="#visas">ויזות</a><a href="#boarding">כרטיס עלייה</a></nav>
+</div></header>
+
+<main id="top">
+  <section class="lead wrap">
+    <h1>48 מדינות. דרכון אחד.</h1>
+    <p>אני נגה, צלמת מסעות ואנשים. דפדפו בדרכון שלי.</p>
+  </section>
+  <section class="wrap">
+    <div class="stage"><div class="book" id="book"></div></div>
+    <div class="ctrl"><button id="next" aria-label="לעמוד הבא">→</button><span id="count">כריכה</span><button id="prev" aria-label="לעמוד הקודם">←</button></div>
+    <p class="hint">לחצו על הדף או השתמשו בחצים במקלדת</p>
+    <div class="flat" id="flat"></div>
+  </section>
+
+  <section class="sec wrap" id="visas">
+    <div class="sec-h"><span class="k">VISAS · חבילות</span><h2>בחרו ויזה</h2><p>כל חבילה היא ויזה לסוג אחר של מסע. כולן כוללות עריכה, גלריה אונליין ואת כל הקבצים ברזולוציה מלאה.</p></div>
+    <div class="visas">
+      <article class="visa" style="--c:var(--blue)"><div class="vt"><span>VISA · TYPE A</span><span>יום אחד</span></div><h3>טיול צילום</h3><p>יום צילום איתכם בטיול בארץ. זוגות, משפחות או חברים.</p><ul><li>עד 6 שעות</li><li>80 תמונות ערוכות</li><li>הסעה לא כלולה</li></ul><div class="pr"><b>₪2,400</b><span class="seal">VALID<br>1 DAY</span></div></article>
+      <article class="visa" style="--c:var(--red)"><div class="vt"><span>VISA · TYPE B</span><span>חתונה בחו״ל</span></div><h3>חתונת יעד</h3><p>טסה איתכם לכל מקום בעולם. מהיום שלפני ועד הבוקר שאחרי.</p><ul><li>3 ימי צילום</li><li>800+ תמונות</li><li>אלבום בכריכת בד</li></ul><div class="pr"><b>₪14,000</b><span class="seal">VALID<br>3 DAYS</span></div></article>
+      <article class="visa" style="--c:var(--green)"><div class="vt"><span>VISA · TYPE C</span><span>מותגים</span></div><h3>תוכן למלון</h3><p>מלונות, צימרים ומסעדות. תמונות שגורמות לאנשים להזמין חופשה.</p><ul><li>יומיים צילום</li><li>חדרים, אוכל ונוף</li><li>זכויות שימוש מלאות</li></ul><div class="pr"><b>₪7,500</b><span class="seal">VALID<br>2 DAYS</span></div></article>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="boarding">
+    <div class="sec-h"><span class="k">BOARDING PASS · יצירת קשר</span><h2>לאן טסים?</h2></div>
+    <div class="pass" id="pass">
+      <div class="band"><b>נגה ברק · קו צילום</b><span>FLIGHT NB 048</span></div>
+      <form id="form">
+        <div class="route"><div><small>FROM</small><strong>אתם</strong></div><span class="line"></span><div><small>TO</small><strong>הצילום שלכם</strong></div></div>
+        <div class="grid2">
+          <label for="b-name">נוסע/ת<input id="b-name" required autocomplete="name"></label>
+          <label for="b-phone">טלפון<input id="b-phone" type="tel" required autocomplete="tel"></label>
+        </div>
+        <div class="grid2">
+          <label for="b-dest">יעד<input id="b-dest" placeholder="למשל: איסלנד, או הגולן"></label>
+          <label for="b-date">תאריך טיסה<input id="b-date" type="date"></label>
+        </div>
+        <label for="b-type">סוג ויזה<select id="b-type"><option>טיול צילום</option><option>חתונת יעד</option><option>תוכן למלון</option><option>עוד לא יודעים</option></select></label>
+        <label for="b-msg">הערות לצוות<textarea id="b-msg"></textarea></label>
+        <button class="board" type="submit">לעלות למטוס</button>
+      </form>
+      <div class="stub">
+        <div><small>GATE</small><strong>48</strong></div>
+        <div><small>SEAT</small><strong id="seat">12A</strong></div>
+        <div><small>BOARDING</small><strong>תוך 24 שעות</strong></div>
+        <div class="bars" aria-hidden="true"></div>
+      </div>
+      <div class="ok"><span>BOARDED ✓<small>נגה תחזור אליכם תוך יום · אתר דוגמא, לא נשלח</small></span></div>
+    </div>
+    <p class="reach">054-000-0000 · hello@noga-barak.example</p>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 נגה ברק · אתר דוגמא</span><span>INSTAGRAM · VIMEO · WHATSAPP</span></div></footer>
+
+<script>
+document.documentElement.lang='he';document.documentElement.dir='rtl';
+const $=s=>document.querySelector(s);
+const trips=[
+  {id:1015,he:'נורווגיה',en:'NORWAY',d:'12 JUN 2024',c:'blue',t:'הפיורד בבוקר',x:'ƒ/8 · 1/250 · ISO 100',n:'שלוש שעות הליכה בגשם כדי להגיע לנקודה הזאת. העננים נפתחו לעשר דקות בדיוק.'},
+  {id:1035,he:'איסלנד',en:'ICELAND',d:'03 SEP 2025',c:'violet',t:'מפל וקשת',x:'ƒ/11 · 1/500 · ISO 200',n:'חיכיתי שהשמש תצא מאחורי הענן. כשהיא יצאה, הופיעה קשת בתוך הרסס.'},
+  {id:1074,he:'קניה',en:'KENYA',d:'21 FEB 2019',c:'red',t:'מבט של לביאה',x:'ƒ/4 · 1/1000 · ISO 400',n:'היא הסתכלה ישר לעדשה במשך שתי שניות. מספיק.'},
+  {id:1067,he:'ניו יורק',en:'NEW YORK',d:'08 OCT 2022',c:'green',t:'עיר בשקיעה',x:'ƒ/9 · 1/30 · ISO 100',n:'גג של בניין משרדים, עם אישור מיוחד ושומר שהתחיל לצלם גם הוא.'},
+  {id:1018,he:'סקוטלנד',en:'SCOTLAND',d:'17 MAY 2023',c:'blue',t:'רכס לפני זריחה',x:'ƒ/11 · 1/60 · ISO 100',n:'קמתי ב־3:40. האור נמשך אולי שמונה דקות.'},
+  {id:1040,he:'בוואריה',en:'BAVARIA',d:'29 OCT 2026',c:'red',t:'טירה בערפל',x:'ƒ/5.6 · 1/125 · ISO 400',n:'הערפל לא התפזר כל הבוקר, ובסוף זה מה שעשה את התמונה.'},
+];
+const shapes=['circle','rect','oval dbl','rect dbl','circle','oval'];
+const R=()=>`rotate(${(Math.random()*30-15).toFixed(1)}deg)`;
+const aperture=`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="36"/>${[0,60,120,180,240,300].map(a=>`<path d="M50 50 L${50+36*Math.cos(a*Math.PI/180)} ${50+36*Math.sin(a*Math.PI/180)}" transform="rotate(28 50 50)"/>`).join('')}<circle cx="50" cy="50" r="12"/></svg>`;
+const mrz='P<PHOBARAK<<NOGA<<<<<<<<<<<<<<<<<<<<<<<<<<<\nNB0482014<0PHO8806122F2099124<<<<<<<<<<<<04';
+
+/* pages in reading order */
+const P=[];
+P.push(`<div class="face-in cover"><div class="in"><div class="rep">רפובליקת הצילום<small>REPUBLIC OF PHOTOGRAPHY</small></div>${aperture}<div class="pp">דרכון<small>PHOTO PASSPORT</small></div><div class="chip"></div></div></div>`);
+P.push(`<div class="face-in pg data"><div class="pin"><h3>נגה ברק <small>TYPE P · PHO</small></h3><div class="row"><div><div class="ph"><img src="images/1025.jpg" alt="כלב על שמיכה"></div><p class="joke">תמונת הדרכון: הכלב שלי. אני תמיד מאחורי המצלמה.</p></div>
+  <dl><div><dt>SURNAME / שם משפחה</dt><dd>ברק</dd></div><div><dt>GIVEN NAME / שם פרטי</dt><dd>נגה</dd></div><div><dt>PROFESSION / מקצוע</dt><dd>צלמת מסעות ואנשים</dd></div><div><dt>DATE OF ISSUE / הונפק</dt><dd>2014</dd></div><div><dt>COUNTRIES / מדינות</dt><dd>48</dd></div><div class="sig">נגה ברק</div></dl></div></div><div class="mrz">${mrz}</div><span class="pnum">1</span></div>`);
+P.push(`<div class="face-in pg intro"><div class="pin"><h3>ברוכים הבאים לדרכון שלי.</h3><p>12 שנים אני נוסעת עם מצלמה. בכל מקום אני מחפשת את הרגע שבו האור, המקום והאנשים מתחברים. כאן תמצאו כמה מהעצירות האהובות עליי.</p><ol class="toc">${trips.map((t,i)=>`<li><button data-go="${i+2}">${t.he}<span>עמ׳ ${3+i*2}</span></button></li>`).join('')}</ol></div><span class="pnum">2</span></div>`);
+trips.forEach((t,i)=>{
+  const s1=shapes[i%shapes.length];
+  P.push(`<div class="face-in pg"><div class="stamps">
+    <div class="st ${s1}" style="--c:var(--${t.c});--r:${R()};top:9cqh;right:9cqw"><span>כניסה · ENTRY<b>${t.he}</b><i>${t.en} · ${t.d}</i></span></div>
+    <div class="st rect" style="--c:var(--${['red','green','violet','blue'][(i+1)%4]});--r:${R()};top:${30+(i%2)*6}cqh;left:8cqw"><span>✈ ${t.en.slice(0,3)}<i>GATE ${12+i*7}</i></span></div>
+    <div class="st circle" style="--c:var(--${['green','violet','blue','red'][i%4]});--r:${R()};top:36cqh;right:${20+(i%3)*8}cqw;width:24cqw;height:24cqw;font-size:2.4cqw"><span>APPROVED<i>NB-${2019+i}</i></span></div>
+  </div><div class="diary"><b>יומן · ${t.d}</b>${t.n}<div class="exif">${t.x}</div></div><span class="pnum">${3+i*2}</span></div>`);
+  P.push(`<div class="face-in pg photo"><div class="pic" style="--r:${(Math.random()*4-2).toFixed(1)}deg"><img src="images/${t.id}.jpg" alt="${t.t}" loading="lazy"></div><div class="cap"><b>${t.t}</b><span>${t.en} · ${t.d}</span></div><span class="pnum">${4+i*2}</span></div>`);
+});
+P.push(`<div class="face-in backcover"><div class="in"><b>העמוד הבא ריק.</b><p>אולי הוא מחכה למסע שלכם.</p><a href="#boarding">להזמנת צילום</a></div></div>`);
+if(P.length%2)P.push('<div class="face-in backcover"></div>');
+
+/* build booklet */
+const book=$('#book'),N=P.length/2,leaves=[];let flipped=0;
+const wrapFace=(html,cls)=>{const m=html.match(/^<div class="face-in ([^"]*)">([\s\S]*)<\/div>$/);return `<div class="face ${cls} ${m[1]}">${m[2]}</div>`};
+for(let i=0;i<N;i++){const l=document.createElement('div');l.className='leaf';l.innerHTML=wrapFace(P[2*i],'front')+wrapFace(P[2*i+1],'back');book.appendChild(l);leaves.push(l);
+  l.addEventListener('click',e=>{if(e.target.closest('button,a'))return;go(l.classList.contains('flipped')?flipped-1:flipped+1)})}
+function layout(){
+  leaves.forEach((l,i)=>{const f=i<flipped;l.classList.toggle('flipped',f);l.style.zIndex=f?i+1:N-i});
+  book.style.transform=flipped===0?'translateX(25%)':flipped===N?'translateX(-25%)':'none';
+  const cnt=$('#count');cnt.textContent=flipped===0?'כריכה':flipped===N?'כריכה אחורית':`עמודים ${2*flipped-1}–${2*flipped} מתוך ${2*N-2}`;
+  $('#prev').disabled=flipped===N;$('#next').disabled=flipped===0;
+  document.querySelectorAll('.stamped').forEach(x=>x.classList.remove('stamped'));
+  if(flipped>0){const right=leaves[flipped-1].querySelector('.back');setTimeout(()=>right.classList.add('stamped'),flipped?650:0)}
+}
+function go(n){n=Math.max(0,Math.min(N,n));if(n===flipped)return;
+  const moving=n>flipped?leaves[flipped]:leaves[flipped-1];moving.style.zIndex=999;flipped=n;
+  requestAnimationFrame(()=>{layout();moving.style.zIndex=999;setTimeout(()=>layout(),1000)})}
+/* in RTL the next page is to the left */
+$('#prev').onclick=()=>go(flipped+1);$('#next').onclick=()=>go(flipped-1);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')go(flipped+1);if(e.key==='ArrowRight')go(flipped-1)});
+book.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.stopPropagation();go(+b.dataset.go)}});
+layout();
+
+/* flat list for phones */
+$('#flat').innerHTML=P.slice(0,-1).map((p,i)=>wrapFace(p,'')).join('');
+document.querySelectorAll('#flat .face').forEach(f=>f.classList.add('stamped'));
+
+/* boarding pass */
+$('#seat').textContent=(Math.floor(Math.random()*30)+1)+'ABCDEF'[Math.floor(Math.random()*6)];
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#pass').classList.add('sent')});
+</script>

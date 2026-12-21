@@ -1,0 +1,378 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoniOS</title>
+<meta name="description" content="אתר דוגמא לצלמת בצורת מחשב רטרו: תיקיות, חלונות נגררים, צופה תמונות ושורת משימות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Layout: one-screen fake operating system. Desktop + draggable windows + taskbar. Single deliberate look. */
+:root{
+  --desk:#2d2a7a; --desk2:#3c38a3; --face:#f4efe2; --face2:#e3dccb; --ink:#141221;
+  --hot:#ff5c39; --sun:#ffc21a; --mint:#7be0b5; --sel:#2d2a7a;
+  --ui:'Rubik',system-ui,sans-serif; --px:'VT323',ui-monospace,monospace;
+  color-scheme:light; direction:rtl;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--desk);color:var(--ink);font:400 15px/1.5 var(--ui);overflow:hidden;user-select:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px dashed var(--sun);outline-offset:2px}
+
+/* desktop */
+.desk{position:fixed;inset:0 0 46px 0;overflow:hidden;
+  background:
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 1.5px) 0 0/6px 6px,
+    linear-gradient(160deg,rgba(45,42,122,.55),rgba(45,42,122,.92) 70%),
+    url('images/1043.jpg') center/cover;
+  padding-top:env(safe-area-inset-top,0px)}
+.brandmark{position:absolute;bottom:22px;left:max(26px,env(safe-area-inset-left,0px));color:rgba(255,255,255,.9);text-align:left;pointer-events:none}
+.brandmark b{display:block;font:900 clamp(56px,9vw,128px)/.85 var(--ui);letter-spacing:-.04em}
+.brandmark span{font:22px var(--px);letter-spacing:.06em;color:var(--sun)}
+.icons{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,94px);gap:6px 10px;max-height:calc(100% - 30px)}
+.ico{width:88px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;color:#fff;text-align:center;border:1px dashed transparent}
+.ico svg{width:46px;height:46px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45))}
+.ico span{font:500 13px/1.2 var(--ui);text-shadow:1px 1px 0 #000;padding:1px 4px}
+.ico.sel span,.ico:focus-visible span{background:var(--sun);color:var(--ink);text-shadow:none}
+.ico.sel{border-color:rgba(255,255,255,.5)}
+
+/* windows */
+.win{position:absolute;min-width:260px;background:var(--face);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;animation:pop .28s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.win.closing{animation:shut .18s ease-in forwards}
+@keyframes shut{to{transform:scale(.7);opacity:0}}
+.win.min{display:none}
+.win.max{inset:0!important;width:auto!important;height:auto!important;box-shadow:none}
+.tb{display:flex;align-items:center;gap:8px;padding:5px 8px;background:var(--face2);border-bottom:2px solid var(--ink);cursor:grab;touch-action:none}
+.win.active .tb{background:repeating-linear-gradient(0deg,var(--hot) 0 2px,#ff7a5c 2px 4px)}
+.win.active .tb .tt{background:var(--hot);color:#fff}
+.tb .tt{font:700 14px var(--ui);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;background:var(--face2)}
+.tb .bt{display:flex;gap:4px;direction:ltr}
+.tb .bt button{width:20px;height:20px;border:2px solid var(--ink);background:var(--face);font:20px/12px var(--px);display:grid;place-items:center}
+.tb .bt button:hover{background:var(--sun)}
+.tb .bt .cl:hover{background:var(--hot);color:#fff}
+.body{flex:1;overflow:auto;min-height:0;user-select:text}
+.status{display:flex;justify-content:space-between;gap:10px;padding:2px 10px;border-top:2px solid var(--ink);font:17px var(--px);background:var(--face2);direction:rtl}
+
+/* gallery (folder) */
+.toolbar{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--face2);flex-wrap:wrap}
+.toolbar button{padding:2px 12px;border:2px solid var(--ink);background:#fff;font:500 13px var(--ui);box-shadow:2px 2px 0 var(--ink)}
+.toolbar button.on{background:var(--sun)}
+.toolbar button:active{transform:translate(2px,2px);box-shadow:none}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;padding:14px}
+.file{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border:1px dashed transparent}
+.file .th{width:100%;aspect-ratio:4/3;border:2px solid var(--ink);background:#fff;padding:3px;box-shadow:3px 3px 0 rgba(20,18,33,.25)}
+.file .th img{width:100%;height:100%;object-fit:cover}
+.file span{font:17px/1 var(--px);direction:ltr}
+.file:hover .th{background:var(--sun)}
+.file.sel{border-color:var(--ink);background:rgba(255,194,26,.25)}
+
+/* viewer */
+.viewer{display:flex;flex-direction:column;height:100%;background:#1c1a2c}
+.viewer .stage{flex:1;min-height:0;display:grid;place-items:center;padding:12px}
+.viewer .stage img{max-height:100%;max-width:100%;object-fit:contain;border:2px solid #000;box-shadow:0 0 0 2px #fff}
+.viewer .vbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--face2);border-top:2px solid var(--ink)}
+.viewer .vbar button{padding:2px 12px;border:2px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);font:700 14px var(--ui)}
+.viewer .exif{margin-inline-start:auto;font:17px var(--px);direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* notepad */
+.note{padding:18px 20px;font:400 17px/1.7 var(--ui);background:#fffef7;min-height:100%;
+  background-image:linear-gradient(transparent 28px,#e6e0f5 29px);background-size:100% 29px;white-space:pre-wrap}
+.note h2{font:900 30px/1.1 var(--ui);margin-bottom:8px;white-space:normal}
+.caret{display:inline-block;width:9px;height:18px;background:var(--ink);vertical-align:-3px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* sheet */
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid #bdb5a3;padding:7px 10px;text-align:right;vertical-align:top}
+thead th{background:var(--face2);font:18px var(--px);text-align:center}
+tbody th{background:var(--face2);font:18px var(--px);text-align:center;width:34px}
+td.p{font:700 16px var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.hl{background:#fff4c7}
+.formula{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--face2);font:17px var(--px)}
+.formula i{font-style:normal;background:#fff;border:1px solid #bdb5a3;padding:0 8px;flex:1;direction:ltr;text-align:left}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;padding:14px;background:#ece6ff;min-height:100%}
+.msg{max-width:82%;padding:8px 12px;border:2px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+.msg b{display:block;font:18px/1 var(--px);color:var(--hot);margin-bottom:2px}
+.msg.me{align-self:flex-end;background:var(--mint)}
+.typing{font:18px var(--px);color:#6a6290}
+
+/* contact */
+.form{display:grid;gap:12px;padding:16px}
+.form label{display:grid;gap:4px;font:700 13px var(--ui)}
+.form input,.form select,.form textarea{font:400 15px var(--ui);padding:7px 9px;border:2px solid var(--ink);background:#fff;box-shadow:inset 2px 2px 0 rgba(0,0,0,.12);width:100%}
+.form textarea{min-height:80px;resize:vertical}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go{justify-self:start;padding:6px 22px;border:2px solid var(--ink);background:var(--hot);color:#fff;font:700 15px var(--ui);box-shadow:3px 3px 0 var(--ink)}
+.go:active{transform:translate(3px,3px);box-shadow:none}
+.prog{display:none;height:22px;border:2px solid var(--ink);background:#fff;padding:2px}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--sel) 0 12px,transparent 12px 15px);transition:width 1.6s steps(12)}
+.form.sending .prog{display:block}.form.sending .prog i{width:100%}
+.done{display:none;padding:10px;border:2px dashed var(--ink);background:#fff4c7;font-weight:500}
+.form.sent .done{display:block}
+
+/* camera toy */
+.cam{display:flex;flex-direction:column;height:100%;background:#111}
+.cam .vf{position:relative;flex:1;min-height:0;overflow:hidden}
+.cam .vf img{width:100%;height:100%;object-fit:cover;filter:blur(6px) brightness(.8);transition:filter .5s}
+.cam .vf.sharp img{filter:none}
+.cam .vf::after{content:'';position:absolute;inset:14px;border:2px solid rgba(255,255,255,.6);pointer-events:none}
+.cam .hud{position:absolute;top:20px;inset-inline:22px;display:flex;justify-content:space-between;font:20px var(--px);color:#fff;direction:ltr;text-shadow:1px 1px 0 #000}
+.cam .ctrl{display:flex;gap:10px;justify-content:center;padding:10px;background:var(--face2);border-top:2px solid var(--ink)}
+.cam .ctrl button{padding:4px 18px;border:2px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);font:700 14px var(--ui)}
+.cam .ctrl .snap{background:var(--hot);color:#fff}
+.flash{position:fixed;inset:0;background:#fff;z-index:999;pointer-events:none;opacity:0}
+.flash.go{animation:fl .5s ease-out}
+@keyframes fl{10%{opacity:1}}
+
+/* trash */
+.trash{padding:16px;display:grid;gap:10px}
+.trash .file{flex-direction:row;justify-content:flex-start;align-items:center}
+.trash .file .th{width:80px;flex:none}
+.trash .file .th img{filter:blur(4px)}
+.trash p{font-size:14px;color:#5b5570}
+
+/* taskbar */
+.task{position:fixed;inset:auto 0 0 0;height:46px;background:var(--face);border-top:2px solid var(--ink);display:flex;align-items:center;gap:6px;padding:0 max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px));z-index:500}
+.start{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border:2px solid var(--ink);background:var(--sun);font:900 17px var(--ui);box-shadow:2px 2px 0 var(--ink)}
+.start i{width:14px;height:14px;border-radius:50%;background:var(--hot);border:2px solid var(--ink)}
+.start.on{transform:translate(2px,2px);box-shadow:none}
+.tabs{display:flex;gap:6px;flex:1;min-width:0;overflow:hidden}
+.tabs button{height:34px;padding:0 12px;border:2px solid var(--ink);background:var(--face2);font:500 13px var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;min-width:0}
+.tabs button.on{background:#fff;box-shadow:inset 2px 2px 0 rgba(0,0,0,.2)}
+.tray{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border:2px solid var(--ink);background:var(--face2);font:20px var(--px);direction:ltr}
+.tray i{width:10px;height:10px;border-radius:50%;background:var(--mint);border:1.5px solid var(--ink)}
+.menu{position:fixed;bottom:50px;right:max(6px,env(safe-area-inset-right,0px));width:250px;background:var(--face);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:none;z-index:600}
+.menu.on{display:flex}
+.menu .side{width:34px;background:var(--hot);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font:900 20px var(--ui);display:flex;align-items:center;padding:10px 0;letter-spacing:.05em}
+.menu ul{list-style:none;flex:1;padding:6px 0}
+.menu li button{width:100%;text-align:right;padding:8px 14px;font:500 15px var(--ui);display:flex;gap:10px;align-items:center}
+.menu li button:hover{background:var(--sel);color:#fff}
+.menu li button svg{width:22px;height:22px}
+.menu hr{border:0;border-top:2px solid var(--face2);margin:4px 8px}
+
+/* boot */
+.boot{position:fixed;inset:0;z-index:1000;background:#0e0c1d;color:var(--mint);font:22px/1.35 var(--px);padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 24px max(24px,env(safe-area-inset-left,0px));direction:ltr;transition:opacity .4s}
+.boot.gone{opacity:0;pointer-events:none}
+.boot .logo{font:900 64px/1 var(--ui);color:#fff;letter-spacing:-.03em;margin-bottom:18px}
+.boot .logo span{color:var(--hot)}
+.boot .bar{width:min(380px,80vw);height:22px;border:2px solid var(--mint);margin-top:16px;padding:2px}
+.boot .bar i{display:block;height:100%;width:0;background:var(--mint)}
+.boot small{position:absolute;bottom:24px;left:24px;color:#6a6290}
+
+@media (max-width:700px){
+  .icons{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-template-rows:none;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px))}
+  .ico{width:auto}
+  .win{left:8px!important;right:8px!important;width:auto!important}
+  .brandmark{display:none}
+  .tabs{display:none}
+  .form .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="boot" id="boot">
+  <div class="logo">Roni<span>OS</span> 2.6</div>
+  <div id="bootlog"></div>
+  <div class="bar"><i id="bootbar"></i></div>
+  <small>click anywhere to skip</small>
+</div>
+
+<div class="desk" id="desk">
+  <div class="brandmark"><b>רוני גל</b><span>PHOTOGRAPHY SYSTEM v2.6</span></div>
+  <div class="icons" id="icons"></div>
+</div>
+
+<div class="menu" id="menu">
+  <div class="side">RoniOS</div>
+  <ul id="menuList"></ul>
+</div>
+
+<div class="task">
+  <button class="start" id="startBtn" aria-haspopup="true"><i></i>רוני</button>
+  <div class="tabs" id="tabs"></div>
+  <div class="tray"><i title="מחוברת"></i><span id="clock">00:00</span></div>
+</div>
+<div class="flash" id="flash"></div>
+
+<script>
+document.documentElement.lang='he';document.documentElement.dir='rtl';
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const small=()=>innerWidth<700;
+
+/* ---------- icons (inline SVG) ---------- */
+const I={
+  folder:'<svg viewBox="0 0 48 48"><path d="M4 12h15l4 5h21v23H4z" fill="#ffc21a" stroke="#141221" stroke-width="2.5"/><path d="M4 20h40" stroke="#141221" stroke-width="2.5"/></svg>',
+  note:'<svg viewBox="0 0 48 48"><path d="M10 4h22l8 8v32H10z" fill="#fffef7" stroke="#141221" stroke-width="2.5"/><path d="M32 4v8h8M16 20h18M16 26h18M16 32h12" stroke="#141221" stroke-width="2.5"/></svg>',
+  sheet:'<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" fill="#7be0b5" stroke="#141221" stroke-width="2.5"/><path d="M6 16h36M6 26h36M6 34h36M18 6v36M30 6v36" stroke="#141221" stroke-width="2"/></svg>',
+  chat:'<svg viewBox="0 0 48 48"><path d="M5 8h38v24H22l-9 8v-8H5z" fill="#ece6ff" stroke="#141221" stroke-width="2.5"/><circle cx="16" cy="20" r="2.5" fill="#141221"/><circle cx="24" cy="20" r="2.5" fill="#141221"/><circle cx="32" cy="20" r="2.5" fill="#141221"/></svg>',
+  mail:'<svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" fill="#ff5c39" stroke="#141221" stroke-width="2.5"/><path d="M4 10l20 16 20-16" fill="none" stroke="#141221" stroke-width="2.5"/></svg>',
+  cam:'<svg viewBox="0 0 48 48"><path d="M4 14h10l4-6h12l4 6h10v26H4z" fill="#f4efe2" stroke="#141221" stroke-width="2.5"/><circle cx="24" cy="26" r="9" fill="#2d2a7a" stroke="#141221" stroke-width="2.5"/><circle cx="21" cy="23" r="2.5" fill="#fff"/></svg>',
+  trash:'<svg viewBox="0 0 48 48"><path d="M10 14h28l-3 28H13z" fill="#e3dccb" stroke="#141221" stroke-width="2.5"/><path d="M6 14h36M18 14V8h12v6M19 20v16M24 20v16M29 20v16" stroke="#141221" stroke-width="2.5"/></svg>',
+  img:'<svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" fill="#9fd3ff" stroke="#141221" stroke-width="2.5"/><circle cx="16" cy="18" r="4" fill="#ffc21a" stroke="#141221" stroke-width="2"/><path d="M5 36l12-12 9 9 6-6 11 11" fill="#7be0b5" stroke="#141221" stroke-width="2.5"/></svg>',
+};
+
+/* ---------- data ---------- */
+const photos=[
+  {id:1015,f:'IMG_0412.JPG',c:'land',t:'נהר בין הרים',x:'ƒ/8 · 1/250 · ISO 100 · 24mm'},
+  {id:1036,f:'IMG_0533.JPG',c:'land',t:'שלג ושקט',x:'ƒ/11 · 1/500 · ISO 100 · 35mm'},
+  {id:1074,f:'IMG_0618.JPG',c:'anim',t:'מבט של לביאה',x:'ƒ/4 · 1/1000 · ISO 400 · 400mm'},
+  {id:1039,f:'IMG_0702.JPG',c:'land',t:'ירוק עמוק',x:'ƒ/5.6 · 1/60 · ISO 200 · 24mm'},
+  {id:1080,f:'IMG_0811.JPG',c:'still',t:'תותים',x:'ƒ/2.8 · 1/125 · ISO 100 · 100mm'},
+  {id:1076,f:'IMG_0920.JPG',c:'city',t:'קווים',x:'ƒ/8 · 1/320 · ISO 200 · 16mm'},
+  {id:433,f:'IMG_1004.JPG',c:'anim',t:'דוב',x:'ƒ/5.6 · 1/800 · ISO 800 · 300mm'},
+  {id:1067,f:'IMG_1123.JPG',c:'city',t:'עיר בשקיעה',x:'ƒ/9 · 1/30 · ISO 100 · 50mm'},
+  {id:1050,f:'IMG_1207.JPG',c:'land',t:'צוקים',x:'ƒ/8 · 1/400 · ISO 100 · 28mm'},
+  {id:431,f:'IMG_1288.JPG',c:'still',t:'קפה של בוקר',x:'ƒ/1.8 · 1/200 · ISO 400 · 50mm'},
+  {id:1024,f:'IMG_1340.JPG',c:'anim',t:'נשר',x:'ƒ/6.3 · 1/2000 · ISO 640 · 500mm'},
+  {id:1047,f:'IMG_1419.JPG',c:'city',t:'סמטה',x:'ƒ/4 · 1/125 · ISO 320 · 35mm'},
+];
+const cats={all:'הכל',land:'נופים',anim:'בעלי חיים',city:'עירוני',still:'סטילס'};
+const aboutText='שלום! אני רוני.\n\nאני צלמת כבר 12 שנים. מצלמת חתונות, פורטרטים ומותגים, ובזמן הפנוי שלי נוסעת רחוק כדי לצלם נופים וחיות.\n\nמה חשוב לי:\n• אור טבעי, כמה שאפשר\n• אנשים שמרגישים בנוח מול המצלמה\n• תמונות שנראות טוב גם בעוד 20 שנה\n\nהמערכת הזאת היא האתר שלי. תפתחו תיקיות, תגררו חלונות, תשחקו. כשתרצו לדבר, יש אייקון "צרו קשר" על שולחן העבודה.';
+
+const W={
+  gallery:{t:'עבודות',ic:'folder',w:620,h:470,x:.1,y:.06,render:galleryWin},
+  about:{t:'עליי.txt — פנקס',ic:'note',w:430,h:420,x:.42,y:.16,render:aboutWin},
+  prices:{t:'מחירון.xls',ic:'sheet',w:600,h:330,x:.2,y:.22,render:pricesWin},
+  words:{t:'המלצות — צ׳אט',ic:'chat',w:380,h:440,x:.5,y:.1,render:wordsWin},
+  contact:{t:'צרו קשר',ic:'mail',w:440,h:500,x:.3,y:.08,render:contactWin},
+  camera:{t:'מצלמה.exe',ic:'cam',w:460,h:400,x:.25,y:.14,render:cameraWin},
+  trash:{t:'סל מחזור',ic:'trash',w:380,h:330,x:.45,y:.3,render:trashWin},
+};
+const desktopIcons=['gallery','about','prices','words','contact','camera','trash'];
+const iconLabels={gallery:'עבודות',about:'עליי.txt',prices:'מחירון.xls',words:'המלצות',contact:'צרו קשר',camera:'מצלמה.exe',trash:'סל מחזור'};
+
+/* ---------- window manager ---------- */
+const desk=$('#desk'),tabs=$('#tabs');let z=10,wins={},vCount=0;
+function focusWin(el){Object.values(wins).forEach(w=>w.el.classList.remove('active'));el.classList.add('active');el.style.zIndex=++z;el.classList.remove('min');syncTabs()}
+function syncTabs(){tabs.innerHTML='';Object.entries(wins).forEach(([k,w])=>{const b=document.createElement('button');b.textContent=w.title;
+  b.className=w.el.classList.contains('active')&&!w.el.classList.contains('min')?'on':'';
+  b.onclick=()=>{if(w.el.classList.contains('active')&&!w.el.classList.contains('min')){w.el.classList.add('min');w.el.classList.remove('active');syncTabs()}else focusWin(w.el)};tabs.appendChild(b)})}
+function openWin(key,opts={}){
+  if(wins[key]&&!opts.fresh){focusWin(wins[key].el);return wins[key]}
+  const d=opts.def||W[key],id=opts.fresh?key+'_'+(++vCount):key;
+  const el=document.createElement('section');el.className='win';el.setAttribute('aria-label',d.t);
+  const dw=desk.clientWidth,dh=desk.clientHeight,w=Math.min(d.w,dw-20),h=Math.min(d.h,dh-20);
+  el.style.width=w+'px';el.style.height=h+'px';
+  el.style.left=clamp(d.x*dw+(opts.off||0),10,dw-w-10)+'px';el.style.top=clamp(d.y*dh+(opts.off||0)+(small()?150:0),8,dh-h-8)+'px';
+  el.innerHTML=`<div class="tb"><span class="tt">${d.t}</span><span class="bt"><button class="cl" aria-label="סגירה">×</button><button class="mx" aria-label="הגדלה">□</button><button class="mn" aria-label="מזעור">_</button></span></div><div class="body"></div>`;
+  desk.appendChild(el);
+  const rec={el,title:d.t};wins[id]=rec;
+  d.render(el.querySelector('.body'),el,opts);
+  el.addEventListener('pointerdown',()=>focusWin(el));
+  el.querySelector('.cl').onclick=e=>{e.stopPropagation();el.classList.add('closing');setTimeout(()=>{el.remove();delete wins[id];syncTabs()},180)};
+  el.querySelector('.mx').onclick=()=>el.classList.toggle('max');
+  el.querySelector('.mn').onclick=e=>{e.stopPropagation();el.classList.add('min');el.classList.remove('active');syncTabs()};
+  const tb=el.querySelector('.tb');
+  tb.addEventListener('dblclick',()=>el.classList.toggle('max'));
+  tb.addEventListener('pointerdown',e=>{if(e.target.closest('button')||el.classList.contains('max'))return;
+    const sx=e.clientX,sy=e.clientY,ox=el.offsetLeft,oy=el.offsetTop;tb.setPointerCapture(e.pointerId);tb.style.cursor='grabbing';
+    const mv=ev=>{el.style.left=clamp(ox+ev.clientX-sx,-el.offsetWidth+80,desk.clientWidth-80)+'px';el.style.top=clamp(oy+ev.clientY-sy,0,desk.clientHeight-30)+'px'};
+    const up=()=>{tb.removeEventListener('pointermove',mv);tb.removeEventListener('pointerup',up);tb.style.cursor=''};
+    tb.addEventListener('pointermove',mv);tb.addEventListener('pointerup',up)});
+  focusWin(el);return rec;
+}
+
+/* ---------- apps ---------- */
+function galleryWin(b,el){
+  let cat='all';
+  b.innerHTML=`<div class="toolbar">${Object.entries(cats).map(([k,v])=>`<button data-c="${k}" class="${k==='all'?'on':''}">${v}</button>`).join('')}</div><div class="files"></div>`;
+  el.insertAdjacentHTML('beforeend','<div class="status"><span class="cnt"></span><span>לחיצה כפולה לפתיחה</span></div>');
+  const files=b.querySelector('.files');
+  const draw=()=>{const list=photos.filter(p=>cat==='all'||p.c===cat);
+    files.innerHTML=list.map(p=>`<button class="file" data-i="${photos.indexOf(p)}"><span class="th"><img src="images/${p.id}.jpg" alt="${p.t}" loading="lazy"></span><span>${p.f}</span></button>`).join('');
+    el.querySelector('.cnt').textContent=`${list.length} פריטים`};
+  draw();
+  b.querySelector('.toolbar').onclick=e=>{const t=e.target.closest('button');if(!t)return;cat=t.dataset.c;b.querySelectorAll('.toolbar button').forEach(x=>x.classList.toggle('on',x===t));draw()};
+  files.addEventListener('click',e=>{const f=e.target.closest('.file');if(!f)return;files.querySelectorAll('.file').forEach(x=>x.classList.toggle('sel',x===f));if(small())openViewer(+f.dataset.i)});
+  files.addEventListener('dblclick',e=>{const f=e.target.closest('.file');if(f)openViewer(+f.dataset.i)});
+  files.addEventListener('keydown',e=>{const f=e.target.closest('.file');if(f&&e.key==='Enter')openViewer(+f.dataset.i)});
+}
+let viewer=null;
+function openViewer(i){
+  if(viewer&&document.body.contains(viewer.el)){viewer.show(i);focusWin(viewer.el);return}
+  const rec=openWin('viewer',{def:{t:'צופה תמונות',w:700,h:540,x:.18,y:.03,render:(b,el)=>{
+    b.innerHTML=`<div class="viewer"><div class="stage"><img alt=""></div><div class="vbar"><button class="pv">→ הקודמת</button><button class="nx">הבאה ←</button><span class="exif"></span></div></div>`;
+    let cur=i;const img=b.querySelector('img');
+    const show=k=>{cur=(k+photos.length)%photos.length;const p=photos[cur];img.src=`images/${p.id}.jpg`;img.alt=p.t;el.querySelector('.tt').textContent=`${p.f} — ${p.t}`;b.querySelector('.exif').textContent=p.x};
+    b.querySelector('.pv').onclick=()=>show(cur-1);b.querySelector('.nx').onclick=()=>show(cur+1);
+    el.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});el.tabIndex=-1;
+    viewer={el,show};show(i);
+  }}});
+}
+function aboutWin(b){
+  b.innerHTML='<div class="note"><h2>היי, אני רוני.</h2><span class="tx"></span><span class="caret"></span></div>';
+  const tx=b.querySelector('.tx');let k=0;
+  const step=()=>{if(k>=aboutText.length)return;k+=2;tx.textContent=aboutText.slice(0,k);setTimeout(step,18)};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)tx.textContent=aboutText;else step();
+}
+function pricesWin(b){
+  const rows=[['פורטרט','שעתיים, 30 תמונות ערוכות, מיקום לבחירה',1800],['חתונה','יום מלא, שתי צלמות, 600+ תמונות, אלבום',8500],['אירוע','עד 5 שעות, 300 תמונות, גלריה תוך 72 שעות',3200],['מסחרי','יום צילום, סטיילינג, זכויות שימוש',4500]];
+  b.innerHTML=`<div class="formula"><span>fx</span><i id="fx">=SUM(C2:C5)</i></div><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>
+    <tr><th>1</th><td><b>חבילה</b></td><td><b>מה כלול</b></td><td><b>מחיר</b></td></tr>
+    ${rows.map((r,i)=>`<tr><th>${i+2}</th><td>${r[0]}</td><td>${r[1]}</td><td class="p" data-v="${r[2]}">₪${r[2].toLocaleString('en-US')}</td></tr>`).join('')}
+    <tr><th>6</th><td colspan="2">כל המחירים כוללים מע״מ. אפשר לשלב חבילות.</td><td class="p hl">החל מ־₪1,800</td></tr></tbody></table>`;
+  b.querySelectorAll('td').forEach(td=>td.addEventListener('click',()=>{b.querySelectorAll('td').forEach(x=>x.style.outline='');td.style.outline='2px solid #2d2a7a';
+    const v=td.dataset.v;b.querySelector('#fx').textContent=v?'='+v:td.textContent}));
+}
+function wordsWin(b){
+  const conv=[['נוי ועומר','קיבלנו את האלבום. בכינו שעה.'],['רוני','❤ הייתם זוג מושלם לצלם'],['דניאל','אני שונא להצטלם. איתך שכחתי שיש מצלמה בחדר.'],['סטודיו מאיה','הקמפיין הכי טוב שהיה לנו. כולם שואלים מי צילם.'],['יעל','את רואה אור במקומות שבהם אנחנו רואים רק קיר.'],['רוני','תודה! אתם עושים לי את היום']];
+  b.innerHTML='<div class="chat"></div>';const c=b.querySelector('.chat');let k=0;
+  const next=()=>{if(k>=conv.length||!document.body.contains(c))return;const t=document.createElement('div');t.className='typing';t.textContent=`${conv[k][0]} מקליד/ה...`;c.appendChild(t);
+    setTimeout(()=>{t.remove();const m=document.createElement('div');m.className='msg'+(conv[k][0]==='רוני'?' me':'');m.innerHTML=`<b>${conv[k][0]}</b>${conv[k][1]}`;c.appendChild(m);c.parentElement.scrollTop=1e5;k++;setTimeout(next,700)},800)};
+  next();
+}
+function contactWin(b){
+  b.innerHTML=`<form class="form" id="cform">
+    <div class="two"><label for="c-name">שם<input id="c-name" required autocomplete="name"></label><label for="c-phone">טלפון<input id="c-phone" type="tel" required autocomplete="tel"></label></div>
+    <label for="c-type">סוג הצילום<select id="c-type"><option>חתונה</option><option>פורטרט</option><option>אירוע</option><option>מסחרי</option></select></label>
+    <label for="c-date">תאריך<input id="c-date" type="date"></label>
+    <label for="c-msg">הודעה<textarea id="c-msg">היי רוני, ראיתי את האתר ו...</textarea></label>
+    <button class="go" type="submit">שליחה</button>
+    <div class="prog"><i></i></div>
+    <div class="done">ההודעה נשמרה. רוני תחזור אליך תוך יום. (זה אתר דוגמא, שום דבר לא נשלח באמת.)</div>
+    <div style="font:17px var(--px);direction:ltr;text-align:right">054-000-0000 · hello@roni-gal.example</div></form>`;
+  const f=b.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();f.classList.add('sending');setTimeout(()=>{f.classList.remove('sending');f.classList.add('sent')},1700)});
+}
+function cameraWin(b){
+  b.innerHTML=`<div class="cam"><div class="vf"><img alt=""><div class="hud"><span class="fr">36</span><span>AF · ƒ/2.8 · 1/250</span></div></div><div class="ctrl"><button class="fc">פוקוס</button><button class="snap">צילום</button><button class="nx">סצנה אחרת</button></div></div>`;
+  const vf=b.querySelector('.vf'),img=b.querySelector('img');let s=Math.floor(Math.random()*photos.length),fr=36;
+  const load=()=>{vf.classList.remove('sharp');img.src=`images/${photos[s].id}.jpg`};load();
+  b.querySelector('.fc').onclick=()=>vf.classList.add('sharp');
+  b.querySelector('.nx').onclick=()=>{s=(s+1)%photos.length;load()};
+  b.querySelector('.snap').onclick=()=>{vf.classList.add('sharp');const fl=$('#flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+    fr=fr>1?fr-1:36;b.querySelector('.fr').textContent=fr;setTimeout(()=>openViewer(s),450)};
+}
+function trashWin(b){
+  b.innerHTML=`<div class="trash"><p>תמונות שלא עברו את הסינון שלי. כל צילום טוב מגיע עם עשרים שלא.</p>
+    ${[[1084,'IMG_0001_מטושטש.JPG'],[1003,'IMG_0002_עיניים_עצומות.JPG'],[1016,'IMG_0003_אצבע_על_העדשה.JPG']].map(([id,n])=>`<div class="file"><span class="th"><img src="images/${id}.jpg" alt=""></span><span>${n}</span></div>`).join('')}
+    <button class="go" style="justify-self:start" onclick="this.textContent='הסל ריק (בכאילו)'">ריקון הסל</button></div>`;
+}
+
+/* ---------- desktop icons, start menu, clock ---------- */
+$('#icons').innerHTML=desktopIcons.map(k=>`<button class="ico" data-k="${k}">${I[W[k].ic]}<span>${iconLabels[k]}</span></button>`).join('');
+$('#icons').addEventListener('click',e=>{const ic=e.target.closest('.ico');if(!ic)return;document.querySelectorAll('.ico').forEach(x=>x.classList.toggle('sel',x===ic));if(small()||e.detail===0)openWin(ic.dataset.k)});
+$('#icons').addEventListener('dblclick',e=>{const ic=e.target.closest('.ico');if(ic)openWin(ic.dataset.k)});
+desk.addEventListener('pointerdown',e=>{if(e.target===desk)document.querySelectorAll('.ico').forEach(x=>x.classList.remove('sel'))});
+$('#menuList').innerHTML=desktopIcons.map(k=>`<li><button data-k="${k}">${I[W[k].ic]}${iconLabels[k]}</button></li>`).join('')+'<hr><li><button data-k="shut">'+I.img+'כיבוי (בערך)</button></li>';
+const menu=$('#menu'),startBtn=$('#startBtn');
+startBtn.onclick=e=>{e.stopPropagation();menu.classList.toggle('on');startBtn.classList.toggle('on')};
+menu.onclick=e=>{const t=e.target.closest('button');if(!t)return;menu.classList.remove('on');startBtn.classList.remove('on');
+  if(t.dataset.k==='shut'){const bt=$('#boot');bt.classList.remove('gone');$('#bootlog').innerHTML='It is now safe to keep looking at photos.<br>Rebooting...';setTimeout(()=>bt.classList.add('gone'),1600)}else openWin(t.dataset.k)};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.menu,.start')){menu.classList.remove('on');startBtn.classList.remove('on')}});
+const tick=()=>{const d=new Date();$('#clock').textContent=d.toTimeString().slice(0,5)};tick();setInterval(tick,10000);
+
+/* ---------- boot ---------- */
+const boot=$('#boot'),lines=['RoniOS BIOS v2.6 — (c) 2026 Roni Gal Photography','Checking lenses .......... 50mm OK  85mm OK  24-70 OK','Mounting /photos ......... 1,204,881 frames','Loading golden-hour drivers ... OK','Calibrating white balance ...... 5600K','Starting desktop ...'];
+let li=0;const blog=$('#bootlog'),bbar=$('#bootbar');
+function bootStep(){if(li<lines.length){blog.innerHTML+=lines[li++]+'<br>';bbar.style.width=(li/lines.length*100)+'%';setTimeout(bootStep,190)}else setTimeout(finishBoot,250)}
+let booted=false;function finishBoot(){if(booted)return;booted=true;boot.classList.add('gone');}
+boot.addEventListener('click',finishBoot);
+bootStep();
+// open a realistic working state right away
+openWin('gallery');if(!small())openWin('about');
+</script>

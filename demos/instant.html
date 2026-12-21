@@ -1,0 +1,297 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הדס כרמי · מצלמת שלוף</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="אתר דוגמא לצלמת: מצלמת שלוף ענקית שמוציאה תמונות מתפתחות, מקרר מלא מגנטים ומחסניות פילם כחבילות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a toy-bright kitchen. Hero = a giant instant camera you can shoot; the gallery is a fridge door full of magnets. */
+:root{
+  --pink:#ffd3de; --mint:#bfead4; --butter:#ffe995; --ink:#24213f; --tomato:#ff5b3d; --cobalt:#3f5bff; --cream:#fff8ec; --body:#f6efe2;
+  --round:'Fredoka',system-ui,sans-serif; --hand:'Amatic SC','Fredoka',cursive;
+  color-scheme:light; direction:rtl;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--pink);color:var(--ink);font:400 18px/1.6 var(--round);overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{width:100%;max-width:1220px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* top */
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.logo{font:700 26px var(--round);text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:9px;background:conic-gradient(var(--tomato) 0 20%,#ffb22e 0 40%,#ffe14d 0 60%,#4fc98a 0 80%,var(--cobalt) 0);border:3px solid var(--ink)}
+.top nav{display:flex;gap:8px}
+.top nav a{text-decoration:none;color:var(--ink);font-weight:500;font-size:16px;padding:6px 14px;border-radius:30px;border:2px solid transparent}
+.top nav a:hover{border-color:var(--ink);background:var(--cream)}
+@media (max-width:760px){.top nav{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,70px);align-items:center;padding-block:clamp(20px,5vh,60px) clamp(60px,10vh,120px)}
+.hero h1{font:700 clamp(64px,9vw,140px)/.92 var(--round);letter-spacing:-.02em}
+.hero h1 span{display:inline-block;background:var(--butter);padding:0 .12em;border-radius:.2em;transform:rotate(-2deg)}
+.hero p{font-size:clamp(19px,1.7vw,23px);margin-top:22px;max-width:30ch}
+.hero .how{display:flex;align-items:center;gap:12px;margin-top:28px;font:700 clamp(30px,3vw,40px)/1 var(--hand)}
+.hero .how::before{content:'';width:54px;height:3px;background:var(--ink);border-radius:3px}
+.counter{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 16px;border-radius:30px;background:var(--cream);border:2px solid var(--ink);font-weight:500;font-size:16px}
+.counter b{display:flex;gap:3px}
+.counter b i{width:9px;height:14px;border-radius:2px;background:var(--ink)}
+.counter b i.used{background:transparent;border:1.5px solid var(--ink)}
+.refill{display:none;margin-top:12px;padding:8px 18px;border-radius:30px;background:var(--cobalt);color:#fff;font-weight:600}
+.refill.on{display:inline-block}
+@media (max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .how{justify-content:center}}
+
+/* the camera */
+.camzone{position:relative;display:grid;justify-items:center;min-height:620px}
+.cam{position:relative;width:min(420px,88vw);aspect-ratio:1/.94;z-index:3;filter:drop-shadow(0 30px 40px rgba(36,33,63,.25))}
+.cam.shake{animation:shake .35s}
+@keyframes shake{25%{transform:rotate(-2deg) translateY(4px)}60%{transform:rotate(1.5deg)}}
+.cam .top-part{position:absolute;inset:0 0 38% 0;background:var(--cream);border:4px solid var(--ink);border-radius:46px 46px 10px 10px}
+.cam .low-part{position:absolute;inset:56% 3% 0 3%;background:var(--body);border:4px solid var(--ink);border-radius:10px 10px 40px 40px}
+.cam .stripe{position:absolute;top:0;bottom:38%;right:43%;width:14%;display:flex;border-inline:4px solid var(--ink)}
+.cam .stripe i{flex:1}
+.cam .stripe i:nth-child(1){background:var(--tomato)}.cam .stripe i:nth-child(2){background:#ffb22e}.cam .stripe i:nth-child(3){background:#ffe14d}.cam .stripe i:nth-child(4){background:#4fc98a}.cam .stripe i:nth-child(5){background:var(--cobalt)}
+.cam .flashwin{position:absolute;top:9%;left:8%;width:24%;height:17%;border:4px solid var(--ink);border-radius:12px;background:repeating-linear-gradient(90deg,#fff 0 6px,#dde3ee 6px 9px)}
+.cam .flashwin.pop{background:#fff;box-shadow:0 0 60px 30px #fff}
+.cam .vfw{position:absolute;top:9%;right:8%;width:14%;aspect-ratio:1;border:4px solid var(--ink);border-radius:10px;background:radial-gradient(circle at 35% 35%,#7a86b8,#1c1a33)}
+.cam .lens{position:absolute;top:24%;left:50%;width:46%;aspect-ratio:1;margin-left:-23%;border-radius:50%;background:#2c2a40;border:4px solid var(--ink);display:grid;place-items:center;box-shadow:0 0 0 10px var(--cream),0 0 0 14px var(--ink)}
+.cam .lens .ring{width:78%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#3c3956 0 3px,#2a2840 3px 6px);display:grid;place-items:center}
+.cam .lens .glass{width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#4a5bd8,#151330 70%);position:relative;overflow:hidden}
+.cam .lens .pupil{position:absolute;top:50%;left:50%;width:44%;aspect-ratio:1;margin:-22% 0 0 -22%;border-radius:50%;background:#07061a;transition:transform .15s}
+.cam .lens .glint{position:absolute;top:16%;left:20%;width:28%;height:18%;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-30deg)}
+.cam .brand{position:absolute;bottom:41%;left:9%;font:700 15px var(--round);letter-spacing:.05em}
+.cam .shutter{position:absolute;top:-5%;right:16%;width:15%;aspect-ratio:1.6;border-radius:12px 12px 6px 6px;background:var(--tomato);border:4px solid var(--ink);transition:transform .1s;z-index:-1}
+.cam .shutter:active,.cam .shutter.press{transform:translateY(6px)}
+.cam .shutter::after{content:'לחצו!';position:absolute;bottom:115%;right:50%;transform:translateX(50%) rotate(6deg);white-space:nowrap;font:700 28px/1 var(--hand);color:var(--ink)}
+.cam .slot{position:absolute;bottom:13%;left:16%;right:16%;height:12px;border-radius:8px;background:var(--ink)}
+/* the tray where prints come out */
+.tray{position:absolute;top:calc(min(420px,88vw) * .94 * .87);left:50%;width:min(300px,64vw);margin-left:calc(min(300px,64vw) / -2);height:520px;overflow:hidden;z-index:2;pointer-events:none}
+.tray .pol{pointer-events:auto}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;opacity:0;z-index:100}
+.flash.go{animation:fl .5s ease-out}
+@keyframes fl{8%{opacity:.95}}
+
+/* polaroid print */
+.pol{position:relative;width:100%;background:#fffdf8;padding:7% 7% 0;border-radius:4px;box-shadow:0 10px 24px rgba(36,33,63,.18);touch-action:none;user-select:none}
+.pol .im{aspect-ratio:1;overflow:hidden;background:#3b2f2a}
+.pol img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pol .cap{font:700 clamp(24px,2.2vw,30px)/1 var(--hand);text-align:center;padding:12px 4px 16px;min-height:58px}
+.tray .pol{transform:translateY(-102%)}
+.tray .pol.out{transition:transform 1.8s cubic-bezier(.3,.1,.2,1);transform:translateY(8px) rotate(-2deg)}
+.tray .pol.fly{transition:transform .7s cubic-bezier(.5,0,.7,.4),opacity .7s;transform:translate(120%,140%) rotate(40deg);opacity:0}
+
+/* fridge */
+.fridge-sec{padding-block:clamp(70px,11vh,130px);background:var(--butter)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.sec-h h2{font:700 clamp(46px,6vw,88px)/.95 var(--round);letter-spacing:-.02em;text-wrap:balance}
+.sec-h p{max-width:42ch;font-size:17px}
+.fridge{position:relative;background:var(--mint);border:4px solid var(--ink);border-radius:46px;padding:clamp(28px,4vw,56px);padding-left:clamp(54px,6vw,90px);box-shadow:inset 0 -14px 0 rgba(36,33,63,.08)}
+.fridge .handle{position:absolute;left:clamp(16px,2vw,26px);top:50%;width:16px;height:180px;margin-top:-90px;border-radius:10px;background:var(--cream);border:4px solid var(--ink)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:clamp(18px,3vw,34px);align-items:start}
+.board .pol{transform:translate(var(--tx,0px),var(--ty,0px)) rotate(var(--r));cursor:grab;transition:box-shadow .2s}
+.board .pol.drag{cursor:grabbing;box-shadow:0 24px 40px rgba(36,33,63,.3);z-index:5}
+.board .pol.new{animation:land .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes land{from{transform:translateY(-60px) rotate(0) scale(1.15);opacity:0}}
+.mag{position:absolute;top:-14px;left:50%;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--c);border:3px solid var(--ink);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15),inset 4px 4px 0 rgba(255,255,255,.4);z-index:2}
+.note{background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:18px;font:700 28px/1.05 var(--hand);transform:rotate(var(--r))}
+
+/* packs */
+.packs-sec{padding-block:clamp(80px,12vh,140px);background:var(--pink)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,34px)}
+.pack{position:relative;background:var(--cream);border:4px solid var(--ink);border-radius:26px;overflow:hidden;display:grid;min-width:0;transition:transform .3s}
+.pack:hover{transform:translateY(-6px) rotate(-1deg)}
+.pack .box{height:150px;background:var(--c);border-bottom:4px solid var(--ink);display:grid;place-items:center;position:relative}
+.pack .box::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 16px,rgba(255,255,255,.25) 16px 30px)}
+.pack .box b{position:relative;font:700 64px/1 var(--round);color:var(--ink);background:var(--cream);border:4px solid var(--ink);border-radius:50%;width:110px;height:110px;display:grid;place-items:center}
+.pack .box small{position:absolute;bottom:10px;right:14px;font:600 13px var(--round);letter-spacing:.1em}
+.pack .in{padding:22px 24px 26px;display:grid;gap:10px;align-content:start}
+.pack h3{font:700 32px/1.05 var(--round)}
+.pack p{font-size:16px}
+.pack ul{list-style:none;display:grid;gap:4px;font-size:16px}
+.pack li::before{content:'● ';color:var(--c)}
+.pack .pr{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:12px;border-top:3px dotted var(--ink)}
+.pack .pr b{font:700 34px var(--round);font-variant-numeric:tabular-nums}
+.pack .pr span{font:700 26px var(--hand)}
+@media (max-width:900px){.packs{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
+
+/* stickers */
+.stickers{background:var(--ink);overflow:hidden;padding-block:26px}
+.st-row{display:flex;gap:22px;width:max-content;animation:roll 40s linear infinite}
+@keyframes roll{to{transform:translateX(50%)}}
+.sticker{flex:none;display:flex;align-items:center;gap:12px;background:var(--c);border:3px solid var(--cream);border-radius:60px;padding:10px 22px;font:500 17px var(--round);transform:rotate(var(--r))}
+.sticker b{font:700 26px/1 var(--hand)}
+
+/* contact polaroid */
+.contact-sec{padding-block:clamp(80px,12vh,140px);background:var(--mint)}
+.cform{max-width:640px;margin-inline:auto;background:#fffdf8;padding:clamp(16px,3vw,28px) clamp(16px,3vw,28px) 0;border-radius:6px;box-shadow:0 30px 60px rgba(36,33,63,.2);transform:rotate(-1deg)}
+.cform .area{background:var(--cobalt);color:#fff;padding:clamp(20px,4vw,40px);display:grid;gap:14px;border-radius:2px}
+.cform .area h2{font:700 clamp(36px,5vw,56px)/1 var(--round)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cform label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.cform input,.cform select,.cform textarea{font:400 17px var(--round);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 12px;width:100%}
+.cform textarea{min-height:90px;resize:vertical}
+.cform .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 6px 22px;flex-wrap:wrap}
+.cform .foot span{font:700 34px/1 var(--hand)}
+.cform .send{padding:12px 26px;border-radius:30px;background:var(--tomato);color:#fff;font:600 17px var(--round);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.cform .send:active{transform:translateY(5px);box-shadow:none}
+.cform .ok{display:none;font:700 40px/1.1 var(--hand);text-align:center;padding:30px 0}
+.cform .ok small{display:block;font:400 15px var(--round);margin-top:8px}
+.cform.sent .area>*:not(.ok){display:none}.cform.sent .ok{display:block}
+.reach{text-align:center;margin-top:34px;font-weight:500;direction:ltr}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:var(--cream)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:28px 34px;font-size:15px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(36,33,63,.75);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb .pol{width:min(460px,90vw);transform:rotate(-2deg)}
+.lb .x{position:absolute;top:max(16px,env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));padding:8px 18px;border-radius:30px;background:var(--cream);border:3px solid var(--ink);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><i></i>הדס כרמי</a>
+  <nav><a href="#fridge">המקרר</a><a href="#packs">חבילות</a><a href="#contact">צרו קשר</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero wrap">
+  <div>
+    <h1>הדס כרמי <span>מצלמת</span></h1>
+    <p>אני צלמת משפחות, ילדים ומסיבות. תמונות שמחות, צבעוניות, שבא לתלות על המקרר.</p>
+    <div class="how">צלמו בעצמכם</div>
+    <div class="counter" id="counter">נשארו <span id="left">8</span> במחסנית <b id="bars"></b></div><br>
+    <button class="refill" id="refill">מחסנית חדשה</button>
+  </div>
+  <div class="camzone">
+    <div class="cam" id="cam">
+      <button class="shutter" id="shutter" aria-label="צילום"></button>
+      <div class="top-part"></div>
+      <div class="stripe"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="flashwin" id="flashwin"></div>
+      <div class="vfw"></div>
+      <div class="low-part"></div>
+      <div class="lens"><div class="ring"><div class="glass"><span class="pupil" id="pupil"></span><span class="glint"></span></div></div></div>
+      <div class="brand">HADAS · 600</div>
+      <div class="slot"></div>
+    </div>
+    <div class="tray" id="tray"></div>
+  </div>
+</section>
+
+<section class="fridge-sec" id="fridge"><div class="wrap">
+  <div class="sec-h"><h2>המקרר שלי</h2><p>כל התמונות שצילמתם עכשיו נתלות כאן. אפשר לגרור אותן למקום אחר, ולחיצה פותחת תמונה בגדול.</p></div>
+  <div class="fridge"><span class="handle"></span><div class="board" id="board"></div></div>
+</div></section>
+
+<div class="stickers" aria-label="המלצות"><div class="st-row" id="strow"></div></div>
+
+<section class="packs-sec" id="packs"><div class="wrap">
+  <div class="sec-h"><h2>בחרו מחסנית</h2><p>כל חבילה היא מחסנית פילם. הקבצים מגיעים דיגיטלית, ובכל חבילה יש גם הדפסות אמיתיות.</p></div>
+  <div class="packs">
+    <article class="pack" style="--c:#ffb22e"><div class="box"><b>8</b><small>MINI PACK</small></div><div class="in"><h3>מיני משפחה</h3><p>שעה בפארק או בבית, עם כל הבלגן.</p><ul><li>שעה צילום</li><li>40 תמונות ערוכות</li><li>8 הדפסות שלוף</li></ul><div class="pr"><b>₪1,400</b><span>הכי פופולרי!</span></div></div></article>
+    <article class="pack" style="--c:#4fc98a"><div class="box"><b>16</b><small>PARTY PACK</small></div><div class="in"><h3>יום הולדת</h3><p>מסיבות ילדים, בר ובת מצווה. אני מביאה גם פינת צילום.</p><ul><li>עד 3 שעות</li><li>200 תמונות</li><li>פינת שלוף לאורחים</li></ul><div class="pr"><b>₪2,900</b><span>עם קונפטי</span></div></div></article>
+    <article class="pack" style="--c:#7d8cff"><div class="box"><b>24</b><small>BIG PACK</small></div><div class="in"><h3>יום שלם</h3><p>מבוקר עד ערב: פיג׳מות, ארוחה, טיול ואמבטיה.</p><ul><li>8 שעות</li><li>350 תמונות</li><li>אלבום מודפס</li></ul><div class="pr"><b>₪5,200</b><span>לזכור הכל</span></div></div></article>
+  </div>
+</div></section>
+
+<section class="contact-sec" id="contact"><div class="wrap">
+  <form class="cform" id="form">
+    <div class="area">
+      <h2>בואו נצלם!</h2>
+      <div class="two"><label for="h-name">שם<input id="h-name" required autocomplete="name"></label><label for="h-phone">טלפון<input id="h-phone" type="tel" required autocomplete="tel"></label></div>
+      <div class="two"><label for="h-pack">מחסנית<select id="h-pack"><option>מיני משפחה</option><option>יום הולדת</option><option>יום שלם</option><option>עוד לא בטוחים</option></select></label><label for="h-date">תאריך<input id="h-date" type="date"></label></div>
+      <label for="h-msg">מי מצטלם?<textarea id="h-msg" placeholder="שני ילדים, כלב אחד וסבתא שלא אוהבת מצלמות"></textarea></label>
+      <div class="ok">יש! קיבלתי ☺<small>אחזור אליכם תוך יום. (זה אתר דוגמא, ההודעה לא נשלחה.)</small></div>
+    </div>
+    <div class="foot"><span>שלחו לי הודעה ✎</span><button class="send" type="submit">שליחה</button></div>
+  </form>
+  <p class="reach">054-000-0000 · hello@hadas-carmi.example</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 הדס כרמי · אתר דוגמא</span><span>Instagram · TikTok · WhatsApp</span></div></footer>
+
+<div class="flash" id="flash"></div>
+<div class="lb" id="lb"><button class="x" id="lbX">סגירה</button><div class="pol"><div class="im"><img id="lbImg" alt=""></div><div class="cap" id="lbCap"></div></div></div>
+
+<script>
+document.documentElement.lang='he';document.documentElement.dir='rtl';
+const $=s=>document.querySelector(s);
+const pics=[
+  {id:1025,t:'הכלב של משפחת לוי'},{id:1080,t:'תותים בשבת'},{id:431,t:'הקפה של אמא'},{id:1084,t:'טיול לגן החיות'},
+  {id:106,t:'פריחה בחצר'},{id:225,t:'תה עם סבתא'},{id:1003,t:'עופר ביער'},{id:1053,t:'קפיצה לגלים'},
+  {id:1039,t:'טיול מפלים'},{id:1050,t:'חופש בצפון'},{id:433,t:'דובי!'},{id:1036,t:'שלג ראשון'},
+];
+const magC=['#ff5b3d','#3f5bff','#ffe14d','#4fc98a','#ff8fb1','#ffb22e'];
+const rot=()=>(Math.random()*10-5).toFixed(1)+'deg';
+const polHTML=(p,cap=p.t)=>`<span class="mag" style="--c:${magC[Math.floor(Math.random()*magC.length)]}"></span><div class="im"><img src="images/${p.id}.jpg" alt="${p.t}"></div><div class="cap">${cap}</div>`;
+
+/* fridge board */
+const board=$('#board');
+function addToBoard(p,isNew){const el=document.createElement('div');el.className='pol'+(isNew?' new':'');el.style.setProperty('--r',rot());el.innerHTML=polHTML(p);el.dataset.id=p.id;el.dataset.t=p.t;
+  isNew?board.prepend(el):board.appendChild(el);makeDraggable(el);return el}
+pics.slice(0,7).forEach(p=>addToBoard(p));
+const note=document.createElement('div');note.className='note';note.style.setProperty('--r','3deg');note.textContent='לזכור: לקנות חלב, להזמין צילום משפחתי ☺';board.insertBefore(note,board.children[3]);
+
+function makeDraggable(el){
+  let sx,sy,ox,oy,moved=0;
+  el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;ox=parseFloat(el.style.getPropertyValue('--tx'))||0;oy=parseFloat(el.style.getPropertyValue('--ty'))||0;moved=0;el.setPointerCapture(e.pointerId);el.classList.add('drag')});
+  el.addEventListener('pointermove',e=>{if(!el.classList.contains('drag'))return;const dx=e.clientX-sx,dy=e.clientY-sy;moved=Math.abs(dx)+Math.abs(dy);if(e.pointerType!=='mouse'&&Math.abs(dy)>Math.abs(dx)*1.5&&moved<20)return;
+    el.style.setProperty('--tx',(ox+dx)+'px');el.style.setProperty('--ty',(oy+dy)+'px')});
+  el.addEventListener('pointerup',()=>{el.classList.remove('drag');if(moved<6)openLb(el.dataset.id,el.dataset.t)});
+  el.addEventListener('pointercancel',()=>el.classList.remove('drag'));
+}
+
+/* camera */
+const tray=$('#tray'),pupil=$('#pupil'),cam=$('#cam');
+let left=8,queue=[...pics].sort(()=>Math.random()-.5),current=null;
+function drawBars(){$('#bars').innerHTML=Array.from({length:8},(_,i)=>`<i class="${i<8-left?'used':''}"></i>`).join('');$('#left').textContent=left;$('#refill').classList.toggle('on',left===0)}
+drawBars();
+addEventListener('pointermove',e=>{const r=pupil.parentElement.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(1,Math.hypot(e.clientX-cx,e.clientY-cy)/400);
+  pupil.style.transform=`translate(${Math.cos(a)*d*30}%,${Math.sin(a)*d*30}%)`});
+function shoot(arg){
+  const silent=arg===true;
+  if(left===0){$('#counter').animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});return}
+  left--;drawBars();
+  const sh=$('#shutter');sh.classList.add('press');setTimeout(()=>sh.classList.remove('press'),150);
+  if(!silent){const fl=$('#flash'),fw=$('#flashwin');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');fw.classList.add('pop');setTimeout(()=>fw.classList.remove('pop'),200);
+  cam.classList.remove('shake');void cam.offsetWidth;cam.classList.add('shake');}
+  if(current){const prev=current;prev.el.classList.add('fly');if(!prev.done){prev.done=true}addToBoard(prev.p,true);setTimeout(()=>prev.el.remove(),700)}
+  if(!queue.length)queue=[...pics].sort(()=>Math.random()-.5);
+  const p=queue.pop(),el=document.createElement('div');el.className='pol';el.innerHTML=polHTML(p,'נערו אותי!').replace('<span class="mag"','<span hidden class="mag"');
+  tray.appendChild(el);const img=el.querySelector('img'),cap=el.querySelector('.cap');
+  const st={p,el,dev:0,done:false};current=st;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('out')));
+  let last=performance.now(),boost=0;
+  el.addEventListener('pointermove',e=>{boost+=Math.min(40,Math.abs(e.movementX)+Math.abs(e.movementY))/900});
+  (function develop(now){const dt=(now-last)/1000;last=now;st.dev=Math.min(1,st.dev+dt/6+boost);boost=0;const d=st.dev;
+    img.style.filter=`brightness(${.12+.88*d}) sepia(${1-d}) contrast(${.5+.5*d}) saturate(${d}) blur(${(1-d)*3}px)`;
+    if(d<1&&document.body.contains(el))requestAnimationFrame(develop);else{cap.textContent=p.t;st.done=true}})(last);
+  el.addEventListener('click',()=>{if(st.done)openLb(p.id,p.t)});
+}
+$('#shutter').addEventListener('click',shoot);
+$('.lens').addEventListener('click',shoot);
+$('#refill').onclick=()=>{left=8;drawBars()};
+
+/* stickers */
+const quotes=[['★★★★★','הכי כיף שהיה לנו בצילום','#ffe14d'],['♥','הילדים ביקשו עוד!','#ff8fb1'],['★★★★★','התמונות על המקרר כבר שנה','#4fc98a'],['☺','סבתא חייכה! בפעם הראשונה בצילום','#7d8cff'],['★★★★★','מצחיקה, סבלנית ומוכשרת','#ffb22e'],['♥','קיבלנו הדפסות ביום הצילום','#ff5b3d']];
+const one=quotes.map(([a,b,c])=>`<span class="sticker" style="--c:${c};--r:${rot()}"><b>${a}</b>${b}</span>`).join('');
+$('#strow').innerHTML=one+one;
+
+/* lightbox */
+const lb=$('#lb');
+function openLb(id,t){$('#lbImg').src=`images/${id}.jpg`;$('#lbImg').alt=t;$('#lbCap').textContent=t;lb.classList.add('on')}
+$('#lbX').onclick=()=>lb.classList.remove('on');lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+$('#form').addEventListener('submit',e=>{e.preventDefault();e.currentTarget.classList.add('sent')});
+/* start in a working state: one print already developing */
+setTimeout(()=>shoot(true),500);
+</script>

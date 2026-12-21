@@ -72,7 +72,7 @@ const box_ = $("#case"), site = $("#site");
 const work = w => {
   const go = w.link ? `href="${w.link}" target="_blank" rel="noopener"` : "", film = w.link?.includes("youtube"), tri = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg>`, pic = w.img ? `<img src="../images/${w.img}.jpg" alt="${film ? "תמונה מתוך" : "צילום מסך"}: ${w.t}">${film ? `<b class="play">${tri}</b>` : ""}` : tri, cls = `shot${w.img ? "" : " plain"}`;
   return `<article class="work">${w.video ? `<div class="shot"><video controls preload="none" playsinline poster="../images/${w.img}.jpg" src="../videos/${w.video}.mp4" aria-label="${w.t}"></video></div>` : go ? `<a class="${cls}" ${go} tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="${cls}">${pic}</div>`}
-  <div><h3>${w.t}</h3><p>${w.d}</p>${go ? `<a class="live" ${go}>${film ? "לצפייה בסרטון" : "לאתר החי"}</a>` : ""}</div></article>`;
+  <div><h3>${w.t}</h3><p>${w.d}</p>${go ? `<a class="live" ${go}>${w.go || (film ? "לצפייה בסרטון" : "לאתר החי")}</a>` : ""}</div></article>`;
 };
 const works = l => `<div class="works${l.length === 1 ? " one" : ""}${l.some(w => w.video) ? " film" : ""}" style="${l.length === 3 ? "--n:var(--three,3)" : ""}">${l.map(work).join("")}</div>`;
 const women = l => `<section class="women"><h3>לנשים בלבד</h3><p>את הסרטונים האלה אני שולחת לנשים, בפנייה אישית.</p><ul>${l.map(w => `<li><b>${w.t}</b>${w.d ? `<span>${w.d}</span>` : ""}<a href="https://wa.me/972548569820?text=${encodeURIComponent(`שלום נעה, אשמח לצפות בסרטון "${w.t}"`)}" target="_blank" rel="noopener" aria-label="לבקשת צפייה: ${w.t}">לבקשת צפייה</a></li>`).join("")}</ul></section>`;
