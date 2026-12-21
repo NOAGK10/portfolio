@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נעה שחר. הופכים מציאות לחלום</title>
+<meta name="description" content="עוצמים עיניים ונכנסים לחלום: וידאו, אתרים, גרפיקה, מוזיקה, מערכות ותאורה. נעה שחר.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="mini" href="#" aria-label="נעה, להתחלה"><img src="../dream/noa.png" alt=""><i></i></a>
+  <nav id="nav" aria-label="תחנות בחלום"></nav>
+  <div class="clock" aria-hidden="true" dir="ltr"><span id="hh">22</span><i></i><span id="mm">00</span></div>
+</header>
+<main id="trip"><div class="pin" id="pin">
+  <section class="real" id="real">
+    <div class="shelf" id="shelf" aria-hidden="true"></div>
+    <div class="face">
+      <svg id="eye" viewBox="0 0 600 330" aria-hidden="true"><clipPath id="cut"><path id="eyeClip"/></clipPath><path id="eyeTop"/><path id="eyeLow"/><g id="lashes"></g><g clip-path="url(#cut)"><g id="iris"><circle r="82"/><rect x="-30" y="-30" width="60" height="60" rx="8"/></g></g></svg>
+      <h1>הופכים מציאות <b>לחלום</b></h1>
+      <button id="shut">לעצום עיניים</button>
+    </div>
+  </section>
+  <section class="night" id="night" aria-label="החלום">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="world" id="world"></div>
+    <div class="torch" id="torch" aria-hidden="true"></div>
+    <p class="murmur" id="murmur" aria-live="polite"></p>
+  </section>
+  <section class="wake" id="wake"><img src="poster.png" alt="כדי להגשים חלום צריך להתעורר"><button id="up">להתעורר</button></section>
+  <svg class="lids" id="lids" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="lidA"/><path id="lidB"/></svg>
+  <p class="hush" id="hush" aria-hidden="true">לילה טוב</p>
+</div></main>
+<footer id="contact">
+  <h2>בוקר טוב.<br><b>עכשיו מגשימים.</b></h2>
+  <div class="ways"><a href="https://wa.me/972548569820" target="_blank" rel="noopener">וואטסאפ</a><a href="tel:0548569820" dir="ltr">054-856-9820</a><a href="mailto:noash9820@gmail.com">noash9820@gmail.com</a><a href="#">לחלום שוב</a></div>
+  <div class="logo"><img src="../dream/noa.png" alt="noa"><i></i></div>
+</footer>
+<section class="open" id="open" role="dialog" aria-modal="true" aria-labelledby="oTitle" hidden></section>
+<script src="projects.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
