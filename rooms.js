@@ -3,7 +3,6 @@ const ROOMS = [
   { id: "web", name: "אתרים", color: "#5b78ff", line: "הנקודה היא סמן. לחיצה אחת, ונכנסים לעולם שלם.", lead: "אתרי תדמית, חנויות וקהילות, מהעיצוב ועד העלייה לאוויר.", works: [
     { t: "כרטיסי אשריך", d: "האתר של רשת ההטבות, עם הרשמה לכרטיס ועמוד לבעלי עסקים.", img: "site-hilech-laorayta", link: "https://hilech-laorayta.vercel.app" },
     { t: "Quick Market", d: "דילים נבחרים, קופונים להעתקה וחיפוש מוצרים.", img: "site-quick-market", link: "https://quickmarket-il.netlify.app" },
-    { t: "אתי, צילומי ניו בורן", d: "אתר תדמית רך ונקי לצלמת, עם גלריה ויצירת קשר.", img: "app-photographer" },
     { t: "קהילת האופים", d: "מתכוני אפייה שהקהילה מעלה, עם חיפוש וקטגוריות.", img: "site-recipes-community", link: "https://recipes-community-one.vercel.app" } ] },
   { id: "systems", name: "מערכות", color: "#1fc793", line: "נקודות מתחברות, והבלגן הופך לסדר.", lead: "כלים שעושים סדר: אזורים אישיים, ניהול ותוכנות למחשב.", works: [
     { t: "אשריך לעסקים", d: "אזור אישי לבעלי עסקים: סטטוס, חוזה, הודעות וקבצים.", img: "site-ashrecha-business", link: "https://ashrecha-business.vercel.app" },
