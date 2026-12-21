@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg";
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, ease = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, mix = (a, b, t) => a + (b - a) * t;
-const room = id => ROOMS.find(r => r.id === id);
+const room = id => ROOMS.find(r => r.id === id), full = r => r.stage || r.works.length > 0;
 
 $("#main").insertAdjacentHTML("beforeend", SCENES.map(s => { const r = room(s.id); return `
 <section class="scene" id="s-${s.id}"><div class="pin">
@@ -11,7 +11,7 @@ $("#main").insertAdjacentHTML("beforeend", SCENES.map(s => { const r = room(s.id
     <p class="real">${s.real}</p><h2><span>${s.dream}</span></h2>
     <button class="stop" aria-label="להפוך לחלום"></button>
   </div>
-  <div class="what"><h3>${r.name}</h3><p>${r.lead}</p><a class="go" href="#${s.id}">${r.stage ? "להדליק את הבמה" : "לעבודות"}</a></div>
+  <div class="what"><h3>${r.name}</h3><p>${r.lead}</p><a class="go" href="#${full(r) ? s.id : "contact"}">${r.stage ? "להדליק את הבמה" : full(r) ? "לעבודות" : "דברו איתי"}</a></div>
 </div></section>`; }).join(""));
 
 /* ---------- קו שהופך לקו ---------- */
@@ -70,25 +70,27 @@ scenes.forEach(s => s.stop.onclick = () => goTo(s, s.el.classList.contains("drea
 /* ---------- תיק עבודות ---------- */
 const box_ = $("#case"), site = $("#site");
 const work = w => {
-  const go = w.link ? `href="${w.link}" target="_blank" rel="noopener"` : "", pic = w.img ? `<img src="../images/${w.img}.jpg" alt="צילום מסך: ${w.t}">` : `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg>`, cls = `shot${w.img ? "" : " plain"}`;
-  return `<article class="work">${go ? `<a class="${cls}" ${go} tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="${cls}">${pic}</div>`}
-  <div><h3>${w.t}</h3><p>${w.d}</p>${go ? `<a class="live" ${go}>${w.link.includes("youtube") ? "לצפייה בסרטון" : "לאתר החי"}</a>` : ""}</div></article>`;
+  const go = w.link ? `href="${w.link}" target="_blank" rel="noopener"` : "", film = w.link?.includes("youtube"), tri = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg>`, pic = w.img ? `<img src="../images/${w.img}.jpg" alt="${film ? "תמונה מתוך" : "צילום מסך"}: ${w.t}">${film ? `<b class="play">${tri}</b>` : ""}` : tri, cls = `shot${w.img ? "" : " plain"}`;
+  return `<article class="work">${w.video ? `<div class="shot"><video controls preload="none" playsinline poster="../images/${w.img}.jpg" src="../videos/${w.video}.mp4" aria-label="${w.t}"></video></div>` : go ? `<a class="${cls}" ${go} tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="${cls}">${pic}</div>`}
+  <div><h3>${w.t}</h3><p>${w.d}</p>${go ? `<a class="live" ${go}>${film ? "לצפייה בסרטון" : "לאתר החי"}</a>` : ""}</div></article>`;
 };
-const works = l => `<div class="works${l.length === 1 ? " one" : ""}" style="${l.length === 3 ? "--n:var(--three,3)" : ""}">${l.map(work).join("")}</div>`;
+const works = l => `<div class="works${l.length === 1 ? " one" : ""}${l.some(w => w.video) ? " film" : ""}" style="${l.length === 3 ? "--n:var(--three,3)" : ""}">${l.map(work).join("")}</div>`;
+const women = l => `<section class="women"><h3>לנשים בלבד</h3><p>את הסרטונים האלה אני שולחת לנשים, בפנייה אישית.</p><ul>${l.map(w => `<li><b>${w.t}</b>${w.d ? `<span>${w.d}</span>` : ""}<a href="https://wa.me/972548569820?text=${encodeURIComponent(`שלום נעה, אשמח לצפות בסרטון "${w.t}"`)}" target="_blank" rel="noopener" aria-label="לבקשת צפייה: ${w.t}">לבקשת צפייה</a></li>`).join("")}</ul></section>`;
 const stage = () => `<div class="stage">${[2, 1, 0, -1, -2].map((a, i) => `<button class="lamp${i % 2 ? "" : " on"}" style="--a:${a * 9}deg" aria-pressed="${i % 2 === 0}" aria-label="פנס ${i + 1}"></button>`).join("")}</div>`;
 let from = null, was = 0;
 function route() {
-  const i = SCENES.findIndex(s => "#" + s.id === location.hash);
+  const i = SCENES.findIndex(s => "#" + s.id === location.hash && full(room(s.id)));
   if (i < 0) {
     if (box_.hidden) return;
+    box_.querySelectorAll("video").forEach(v => v.pause());
     box_.classList.remove("open"); site.inert = false; document.documentElement.style.overflow = "";
     scrollTo({ top: scenes[was].el.offsetTop + (scenes[was].el.offsetHeight - innerHeight) * .8, behavior: "instant" });
     setTimeout(() => { if (!box_.classList.contains("open")) box_.hidden = true; }, calm ? 0 : 650);
     from?.focus({ preventScroll: true }); return;
   }
-  was = i; const r = room(SCENES[i].id), n = SCENES[(i + 1) % SCENES.length]; from = scenes[i].el.querySelector(".go");
+  was = i; const r = room(SCENES[i].id), n = [...SCENES.slice(i + 1), ...SCENES.slice(0, i)].find(s => full(room(s.id))); from = scenes[i].el.querySelector(".go");
   box_.innerHTML = `<header class="bar"><a class="back" href="#back">חזרה לחלום</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></header>
-    <div class="head"><h2 id="caseTitle" tabindex="-1">${r.name}</h2><p class="lead">${r.lead}</p></div>${r.stage ? stage() : works(r.works)}
+    <div class="head"><h2 id="caseTitle" tabindex="-1">${r.name}</h2><p class="lead">${r.lead}</p></div>${r.stage ? stage() : works(r.works)}${r.women ? women(r.women) : ""}
     <footer><a href="https://wa.me/972548569820" target="_blank" rel="noopener">יש לכם חלום? דברו איתי</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></footer>`;
   box_.hidden = false; box_.scrollTop = 0; box_.offsetWidth; box_.classList.add("open"); site.inert = true; document.documentElement.style.overflow = "hidden";
   $("#caseTitle").focus({ preventScroll: true });
