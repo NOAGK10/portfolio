@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נעה שחר. קורות חיים</title>
+<meta name="description" content="קורות החיים של נעה שחר: יזמות, הפקות מולטימדיה, ניהול טכני של אירועי במה ויישומי בינה מלאכותית.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;400;700&display=swap" rel="stylesheet">
+<style>
+/* קורות חיים בשפה של האתר: לבן, דיו, נקודה אלמוגית. נכנס לעמוד A4 אחד בהדפסה */
+:root { --coral:#f4846e; --ink:#1a1a1a; --mute:#5c5c5c; --line:#d9d9d9; --pad:clamp(1.25rem,5vw,5.5rem); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { background:#fff; }
+body { color:var(--ink); font:400 1.08rem/1.6 "IBM Plex Sans Hebrew",sans-serif; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--ink); outline-offset:5px; }
+
+.bar { display:flex; justify-content:space-between; align-items:center; padding:1.3rem var(--pad); font-weight:700; }
+.bar a { text-decoration:none; }
+.mark { display:flex; direction:ltr; align-items:flex-end; gap:3px; }
+.mark img { height:30px; width:auto; display:block; }
+.mark i { width:7px; height:7px; border-radius:50%; background:#fff; outline:2px solid var(--ink); margin-bottom:6px; }
+.bar .acts { display:flex; gap:1.6rem; align-items:center; }
+.print { font:inherit; font-weight:700; background:var(--ink); color:#fff; border:0; border-radius:4px; padding:.5em 1.3em; cursor:pointer; transition:background .2s,color .2s; box-shadow:inset 0 0 0 2px var(--ink); }
+.print:hover { background:#fff; color:var(--ink); }
+
+.sheet { max-width:1180px; margin:0 auto; padding:clamp(1.5rem,5vh,3.5rem) var(--pad) 5rem; }
+.head { display:grid; grid-template-columns:1fr auto; gap:2rem 3rem; align-items:end; padding-bottom:clamp(1.8rem,4vh,2.6rem); border-bottom:1px solid var(--ink); }
+.bsd { font-size:.85rem; color:var(--mute); }
+h1 { font-weight:200; font-size:clamp(3.6rem,9vw,7.4rem); line-height:1; letter-spacing:-.01em; }
+h1 b { font-weight:700; position:relative; }
+h1 b::after { content:""; position:absolute; left:-.2em; bottom:.12em; width:.13em; aspect-ratio:1; border-radius:50%; background:var(--coral); }
+.role { font-size:clamp(1.2rem,1.9vw,1.55rem); line-height:1.4; margin-top:.8rem; max-width:40ch; text-wrap:balance; }
+.contact { display:flex; flex-wrap:wrap; gap:.4rem 2.2rem; margin-top:1.1rem; font-size:1.05rem; }
+.contact span { color:var(--mute); margin-left:.45em; }
+.contact a { text-decoration:underline; text-underline-offset:.35em; text-decoration-color:var(--coral); text-decoration-thickness:2px; }
+.nums { display:flex; gap:2.6rem; }
+.nums div { text-align:center; }
+.nums b { display:block; font-weight:200; font-size:clamp(3rem,5.5vw,4.6rem); line-height:1; }
+.nums b::after { content:""; display:inline-block; width:.14em; aspect-ratio:1; border-radius:50%; background:var(--coral); margin-inline-start:.06em; }
+.nums span { display:block; font-size:.95rem; line-height:1.3; color:var(--mute); margin-top:.4rem; }
+
+.body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,19rem); gap:clamp(2rem,5vw,5rem); margin-top:clamp(2rem,5vh,3rem); }
+h2 { font-weight:700; font-size:1.45rem; line-height:1.2; margin:0 0 .9rem; display:flex; align-items:center; gap:.55rem; }
+h2::before { content:""; width:.42em; aspect-ratio:1; border-radius:50%; background:var(--coral); flex:none; }
+section + section { margin-top:2.3rem; }
+p + p { margin-top:.8rem; }
+.motto { border-right:3px solid var(--coral); padding-right:1rem; }
+.motto b { font-weight:700; }
+ul { list-style:none; }
+li { position:relative; padding-right:1.1rem; }
+li + li { margin-top:.5rem; }
+li::before { content:""; position:absolute; right:0; top:.72em; width:6px; height:6px; border-radius:50%; background:var(--ink); }
+li b { font-weight:700; }
+h3 { font-weight:700; font-size:1.12rem; line-height:1.3; margin:1.3rem 0 .45rem; }
+h3:first-of-type { margin-top:0; }
+.rec { margin-top:2rem; font-weight:700; }
+
+aside section + section { margin-top:2rem; }
+aside h2 { font-size:1.25rem; }
+aside li { font-size:1.02rem; }
+aside h3 { font-size:1rem; margin:1rem 0 .45rem; }
+.tags { display:flex; flex-wrap:wrap; gap:.4rem; direction:ltr; justify-content:flex-end; }
+.tags span { border:1px solid var(--line); border-radius:4px; padding:.12em .6em; font-size:.92rem; }
+.note { font-size:.95rem; color:var(--mute); margin-top:.45rem; }
+.small { font-size:1rem; }
+.who { font-size:.95rem; color:var(--mute); margin-top:.7rem; }
+
+@media (max-width:760px) {
+  .head { grid-template-columns:1fr; }
+  .nums { gap:2rem; }
+  .body { grid-template-columns:1fr; }
+  .bar .back { display:none; }
+}
+
+@page { size:A4; margin:0; }
+@media print {
+  html { font-size:10.5px; }
+  body { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .bar { display:none; }
+  .sheet { max-width:none; width:210mm; height:297mm; padding:11mm 13mm 9mm; overflow:hidden; }
+  h1 { font-size:6.4rem; }
+  .role { font-size:1.45rem; }
+  .nums b { font-size:4.4rem; }
+  .head { padding-bottom:1.7rem; grid-template-columns:1fr auto; }
+  .body { grid-template-columns:minmax(0,1fr) 17.5rem; gap:3.4rem; margin-top:2rem; }
+  section + section { margin-top:1.7rem; }
+  aside section + section { margin-top:1.5rem; }
+  li + li { margin-top:.3rem; }
+  .contact a { text-decoration:none; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="index.html" aria-label="נעה, לאתר"><img src="noa.png" alt=""><i></i></a>
+  <div class="acts"><a class="back" href="index.html">חזרה לאתר</a><button class="print" type="button" onclick="print()">להורדה כ־PDF</button></div>
+</header>
+
+<main class="sheet">
+  <header class="head">
+    <div>
+      <p class="bsd">בס"ד</p>
+      <h1>נעה <b>שחר</b></h1>
+      <p class="role">יזמות · הפקות מולטימדיה · ניהול טכני של אירועי במה · יישומי בינה מלאכותית</p>
+      <p class="contact"><span><span>טלפון</span><a href="tel:0548569820" dir="ltr">054-8569820</a></span><span><span>דוא"ל</span><a href="mailto:noagk10@gmail.com">noagk10@gmail.com</a></span><span><span>מגורים</span>פתח תקווה</span><span><span>אתר</span><a href="https://noagk10.github.io/portfolio/dream/" dir="ltr">noagk10.github.io/portfolio/dream</a></span></p>
+    </div>
+    <div class="nums">
+      <div><b dir="ltr">+30</b><span>מוסדות, ארגונים<br>והפקות</span></div>
+      <div><b>11</b><span>תחומי<br>מומחיות</span></div>
+    </div>
+  </header>
+
+  <div class="body">
+    <div>
+      <section>
+        <h2>פרופיל מקצועי</h2>
+        <p>אשת מקצוע ויזמית יצירתית, דינמית ובעלת מוטיבציה גבוהה, המתמחה בהפקות מולטימדיה, בניהול טכני של אירועי במה וביישומי בינה מלאכותית (AI). מביאה עמה ניסיון עשיר בעבודה מול מוסדות, ארגונים והפקות גדולות. מצטיינת ב"ראש גדול", בעבודה תחת לחץ, בתושייה בפתרון בעיות וביכולת למידה עצמאית ומהירה במיוחד.</p>
+        <p class="motto"><b>הגישה שלי:</b> "מבצעת במקצועיות את מה שאני יודעת, ומה שעדיין לא – תלמדו אותי, ואדע לעשות זאת על הצד הטוב ביותר."</p>
+      </section>
+
+      <section>
+        <h2>תחומי התמחות</h2>
+        <ul>
+          <li><b>בינה מלאכותית (AI):</b> יצירת תוכן, כתיבת פרומפטים מורכבים והטמעת כלי AI לייעול תהליכי עבודה (אפליקציות, הקמה, עיצוב וניהול אתרים).</li>
+          <li><b>הפקת וידאו ופוסט־פרודקשן:</b> בימוי, צילום קולנועי וסטילס, עריכה וצבע (Color Grading).</li>
+          <li><b>ניהול במה ואירועים:</b> ניהול קונטרול, תאורה חכמה, הפעלת מסכים והפקת אירועי קונספט.</li>
+          <li><b>סאונד ועיצוב מדיה:</b> הפקות מוזיקליות באולפנים, קריינות, שירה, מיקס, מאסטרינג, הפקה מוזיקלית ועיצוב גרפי.</li>
+          <li><b>הקמת מיזמים עסקיים:</b> הקמת מיזם פיננסי – כרטיס הטבות והנחות המאגד את כוח הקנייה של הציבור החרדי.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>ניסיון תעסוקתי ופרויקטים נבחרים</h2>
+        <h3>מומחית בינה מלאכותית (AI) ויוצרת תוכן</h3>
+        <ul>
+          <li>ייעוץ, יצירת תוכן ואתרים תוך הטמעת כלי בינה מלאכותית לארגונים מובילים ועמותות, ביניהם: ארגון אשריך, נותנים גב, כלא אלך.</li>
+          <li>פיתוח וייעול תהליכי עבודה מבוססי AI עבור אתרים מקצועיים לצלמות ולארגונים.</li>
+          <li>שליטה בפלטפורמות מתקדמות ליצירת תמונות ואוטומציות יצירתיות.</li>
+        </ul>
+        <h3>צילום, עריכת וידאו וקולורינג</h3>
+        <ul>
+          <li>שירותי צילום, פוסט־פרודקשן ועריכה למוסדות חינוך ותרבות מהגדולים במגזר, ביניהם: סמינר חסידי אלעד, סמינר חסידי מודיעין, ויז'ניץ בני ברק, סמינר אוהל רחל, סמינר שפירא, בית ספר יחדיו, חוגי אשירה והניה טייכטל.</li>
+          <li>ניהול פרויקטים מקצה לקצה: מהקונספט והארט־דיירקשן, דרך בימוי הווידאו ועד התוצר המוגמר.</li>
+        </ul>
+        <h3>ניהול טכני של אירועים, במות, תאורה ומסכים</h3>
+        <ul>
+          <li>הפקה וניהול טכני (קונטרול) באירועים גדולים ובהפקות קונספט מורכבות: אירוע נשות גור (ערד ובני ברק), ארגון שמורה, מופע "מחפשת" (חני רובינשטיין), סמינר מאיר, פנינה עמר.</li>
+          <li>ניהול צוותי במה, סנכרון תאורה (MA / Onyx) ומסכים, עבודה בלייב וניהול מערכות מורכבות תחת לחץ זמן וקהל חי.</li>
+        </ul>
+        <p class="rec">המלצות יינתנו לפי בקשה.</p>
+      </section>
+    </div>
+
+    <aside>
+      <section>
+        <h2>יכולות</h2>
+        <ul>
+          <li>עבודת צוות</li>
+          <li>יזמות טכנית ופיננסית</li>
+          <li>יכולת והבנה טכנית</li>
+          <li>ניהול פרויקטים</li>
+          <li>שימוש בכלים טכניים</li>
+          <li>יכולות עבודה ב־AI</li>
+        </ul>
+      </section>
+      <section>
+        <h2>שפות</h2>
+        <p class="small">עברית · אנגלית</p>
+      </section>
+      <section>
+        <h2>תוכנות וטכנולוגיות</h2>
+        <h3>AI ואינטרנט</h3>
+        <div class="tags"><span>Gemini</span><span>GPT</span><span>Google Flow</span><span>Google Cloud</span><span>Freepik</span><span>Lovable</span><span>Base44</span><span>Cursor</span></div>
+        <p class="note">וכלי יצירת תמונות ווידאו בבינה מלאכותית</p>
+        <h3>עיצוב, עריכה וצבע</h3>
+        <div class="tags"><span>DaVinci Resolve</span><span>Premiere</span><span>After Effects</span><span>Photoshop</span><span>Illustrator</span></div>
+        <h3>תאורה, במה (VJ) ומסכים</h3>
+        <div class="tags"><span>vMix</span><span>Resolume</span><span>grandMA</span><span>Onyx</span></div>
+        <h3>סאונד ומוזיקה</h3>
+        <div class="tags"><span>FL Studio</span><span>Cubase</span><span>MIDI</span></div>
+      </section>
+      <section>
+        <h2>השכלה והכשרה</h2>
+        <p class="small">בוגרת מגוון הכשרות ממוקדות ובתי ספר מקצועיים מהמובילים בתחומי המדיה, הסאונד וההפקה, ולמידה והשתלמויות אצל טובי המנטורים ואנשי המקצוע:</p>
+        <p class="who">קדם קמפוס · סמארט גו · סאונד אונליין · מוגזם – הבית להפקות וידאו · שרי מלכה · קול רינה · מירי מנקס · דנה דובדבן · פנינה עמר · ראשל</p>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

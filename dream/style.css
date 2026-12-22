@@ -9,7 +9,8 @@ main { position:relative; }
 
 .top { position:fixed; z-index:6; inset:0 0 auto; display:flex; justify-content:space-between; align-items:center; padding:1.3rem clamp(1.25rem,4vw,4rem); pointer-events:none; }
 .top a { pointer-events:auto; font-weight:700; text-decoration:none; }
-.top a:first-child { display:flex; direction:ltr; align-items:flex-end; gap:3px; }
+.top nav { display:flex; gap:clamp(1.2rem,3vw,2.4rem); }
+.top > a:first-child { display:flex; direction:ltr; align-items:flex-end; gap:3px; }
 .top img { height:30px; width:auto; }
 .top i { width:7px; height:7px; border-radius:50%; background:#fff; outline:2px solid var(--ink); margin-bottom:6px; }
 
@@ -24,7 +25,7 @@ main { position:relative; }
 
 #space { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
 #logo.done ~ #space { visibility:hidden; }
-.top a:last-child { transition:color .4s; } .asleep .top a:last-child { color:#fff; }
+.top nav a { transition:color .4s; } .asleep .top nav a { color:#fff; }
 body:not(.on) .pin#heroPin { visibility:hidden; }
 #slogan { position:absolute; right:clamp(1.25rem,11vw,14rem); bottom:9svh; font-size:clamp(3.1rem,min(8.4vw,15svh),9rem); }
 #slogan span { display:block; }
@@ -110,4 +111,4 @@ a.shot:hover img { scale:1.03; }
   .lamp { width:36px; }
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important; } }
-.top a:first-child { transition:opacity .3s; } .top .hide { opacity:0; pointer-events:none; } .top .hide:focus-visible { opacity:1; }
+.top > a:first-child { transition:opacity .3s; } .top .hide { opacity:0; pointer-events:none; } .top .hide:focus-visible { opacity:1; }
