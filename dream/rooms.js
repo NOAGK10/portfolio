@@ -34,7 +34,8 @@ const ROOMS = [
   { id: "ai", name: "AI", lead: "סרטונים שנוצרו בבינה מלאכותית.", works: [
     { t: "תיק העבודות שלי ב־AI", d: "שלוש דקות של חלום", img: "video-ai-reel", video: "ai-reel", star: true },
     { t: "אל תכתבו את הסיפור מהסוף", d: "סרטון שנוצר בבינה מלאכותית.", img: "video-ai", link: "https://www.youtube.com/watch?v=KBvPNx9zqm4" },
-    { t: "הכדור הפורח של HOBBY", d: "סרטון אנימציה שנוצר בבינה מלאכותית.", img: "video-hobby", video: "hobby" } ] },
+    { t: "הכדור הפורח של HOBBY", d: "סרטון אנימציה שנוצר בבינה מלאכותית.", img: "video-hobby", video: "hobby" },
+    { t: "כלא אלף", d: "סרטון לקמפיין \"ערבים לתורה\", שנוצר בבינה מלאכותית.", img: "video-kele", video: "kele" } ] },
   { id: "video", name: "וידאו", lead: "סרטונים שמספרים סיפור.", works: [
     { t: "אמא, אל תפסיקי לבקש", d: "סרטון לרגל תחילת זמן אלול.", img: "video-ima", link: "https://www.youtube.com/watch?v=OXe-8PBgooc" },
     { t: "וארשתיך לי לעולם", d: "הזמנה לחתונה של התורה ועם ישראל.", img: "video-verastich", video: "verastich" },
