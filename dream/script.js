@@ -75,6 +75,7 @@ const work = w => {
   <div><h3>${w.t}</h3><p>${w.d}</p>${go ? `<a class="live" ${go}>${w.go || (film ? "לצפייה בסרטון" : "לאתר החי")}</a>` : ""}</div></article>`;
 };
 const works = l => `<div class="works${l.length === 1 ? " one" : ""}${l.some(w => w.video) ? " film" : ""}" style="${l.length === 3 ? "--n:var(--three,3)" : ""}">${l.map(work).join("")}</div>`;
+const star = w => `<section class="star"><div class="screen"><video preload="none" playsinline poster="../images/${w.img}.jpg" src="../videos/${w.video}.mp4" aria-label="${w.t}"></video><button class="start" aria-label="לצפייה: ${w.t}"><b class="play"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg></b></button></div><h3>${w.t}</h3><p>${w.d}</p></section>`;
 const women = l => `<section class="women"><h3>לנשים בלבד</h3><p>את הסרטונים האלה אני שולחת לנשים, בפנייה אישית.</p><ul>${l.map(w => `<li><b>${w.t}</b>${w.d ? `<span>${w.d}</span>` : ""}<a href="https://wa.me/972548569820?text=${encodeURIComponent(`שלום נעה, אשמח לצפות בסרטון "${w.t}"`)}" target="_blank" rel="noopener" aria-label="לבקשת צפייה: ${w.t}">לבקשת צפייה</a></li>`).join("")}</ul></section>`;
 const stage = () => `<div class="stage">${[2, 1, 0, -1, -2].map((a, i) => `<button class="lamp${i % 2 ? "" : " on"}" style="--a:${a * 9}deg" aria-pressed="${i % 2 === 0}" aria-label="פנס ${i + 1}"></button>`).join("")}</div>`;
 let from = null, was = 0;
@@ -90,12 +91,12 @@ function route() {
   }
   was = i; const r = room(SCENES[i].id), n = [...SCENES.slice(i + 1), ...SCENES.slice(0, i)].find(s => full(room(s.id))); from = scenes[i].el.querySelector(".go");
   box_.innerHTML = `<header class="bar"><a class="back" href="#back">חזרה לחלום</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></header>
-    <div class="head"><h2 id="caseTitle" tabindex="-1">${r.name}</h2><p class="lead">${r.lead}</p></div>${r.stage ? stage() : works(r.works)}${r.women ? women(r.women) : ""}
+    <div class="head"><h2 id="caseTitle" tabindex="-1">${r.name}</h2><p class="lead">${r.lead}</p></div>${r.works.filter(w => w.star).map(star).join("")}${r.stage ? stage() : works(r.works.filter(w => !w.star))}${r.women ? women(r.women) : ""}
     <footer><a href="https://wa.me/972548569820" target="_blank" rel="noopener">יש לכם חלום? דברו איתי</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></footer>`;
   box_.hidden = false; box_.scrollTop = 0; box_.offsetWidth; box_.classList.add("open"); site.inert = true; document.documentElement.style.overflow = "hidden";
   $("#caseTitle").focus({ preventScroll: true });
 }
-box_.onclick = e => { const l = e.target.closest(".lamp"); if (l) l.setAttribute("aria-pressed", l.classList.toggle("on")); };
+box_.onclick = e => { const b = e.target.closest(".start"); if (b) { const v = b.previousElementSibling; v.controls = true; v.play(); v.focus({ preventScroll: true }); b.remove(); } const l = e.target.closest(".lamp"); if (l) l.setAttribute("aria-pressed", l.classList.toggle("on")); };
 addEventListener("keydown", e => { if (e.key === "Escape" && !box_.hidden) location.hash = "back"; });
 addEventListener("hashchange", route);
 Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2000))]).then(() => { document.body.classList.add("on"); route(); requestAnimationFrame(loop); });
