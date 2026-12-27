@@ -60,5 +60,8 @@ const ROOMS = [
     { t: "noa", d: "לוגו וכרטיס ביקור למותג שלי.", img: "graphic-noa" },
     { t: "מועדון הצלמות", d: "עיצוב לוגו.", img: "graphic-moadon" },
     { t: "AGENCY", d: "לוגו עם הסלוגן \"עד לקאסט המנצח\".", img: "graphic-agency" },
-    { t: "לכתך", d: "לוגו לתוסף הלכות.", img: "graphic-lechatech" } ] }
+    { t: "לכתך", d: "לוגו לתוסף הלכות.", img: "graphic-lechatech" },
+    { t: "תנו כבוד", d: "עיצוב לוגו.", img: "graphic-kavod" },
+    { t: "מטה בנות", d: "לוגו עם הסלוגן \"אחיות. שותפות. חלק.\"", img: "graphic-mate" },
+    { t: "PLAYBACK", d: "עיצוב לוגו.", img: "graphic-playback" } ] }
 ];
