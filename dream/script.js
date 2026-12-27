@@ -70,7 +70,7 @@ scenes.forEach(s => s.stop.onclick = () => goTo(s, s.el.classList.contains("drea
 /* ---------- תיק עבודות ---------- */
 const box_ = $("#case"), site = $("#site");
 const work = w => {
-  const go = w.link ? `href="${w.link}" target="_blank" rel="noopener"` : "", film = w.link?.includes("youtube"), tri = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg>`, pic = w.img ? `<img src="../images/${w.img}.jpg" alt="${film ? "תמונה מתוך" : "צילום מסך"}: ${w.t}">${film ? `<b class="play">${tri}</b>` : ""}` : tri, cls = `shot${w.img ? "" : " plain"}`;
+  const go = w.link ? `href="${w.link}" target="_blank" rel="noopener"` : "", film = w.link?.includes("youtube"), tri = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg>`, pic = w.img ? `<img src="../images/${w.img}.jpg" alt="${film ? "תמונה מתוך" : w.img.startsWith("graphic") ? "עיצוב" : "צילום מסך"}: ${w.t}">${film ? `<b class="play">${tri}</b>` : ""}` : tri, cls = `shot${w.img ? "" : " plain"}`;
   return `<article class="work">${w.video ? `<div class="shot"><video controls preload="none" playsinline poster="../images/${w.img}.jpg" src="../videos/${w.video}.mp4" aria-label="${w.t}"></video></div>` : go ? `<a class="${cls}" ${go} tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="${cls}">${pic}</div>`}
   <div><h3>${w.t}</h3><p>${w.d}</p>${go ? `<a class="live" ${go}>${w.go || (film ? "לצפייה בסרטון" : "לאתר החי")}</a>` : ""}</div></article>`;
 };
