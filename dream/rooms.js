@@ -32,7 +32,7 @@ const ROOMS = [
     { t: "סורק QR", d: "סריקת קודים מהמסך, מהמצלמה או מתמונה.", img: "app-qr" },
     { t: "לכתך", d: "תוסף לכרום עם משפט יומי לנשמה.", img: "app-ext" } ] },
   { id: "ai", name: "AI", lead: "סרטונים שנוצרו בבינה מלאכותית.", works: [
-    { t: "תיק העבודות שלי ב־AI", d: "שלוש דקות של רגש, טעם, אנרגיה וסיפור.", img: "video-ai-reel", video: "ai-reel", star: true },
+    { t: "תיק העבודות שלי ב־AI", d: "שלוש דקות של חלום", img: "video-ai-reel", video: "ai-reel", star: true },
     { t: "אל תכתבו את הסיפור מהסוף", d: "סרטון שנוצר בבינה מלאכותית.", img: "video-ai", link: "https://www.youtube.com/watch?v=KBvPNx9zqm4" },
     { t: "הכדור הפורח של HOBBY", d: "סרטון אנימציה שנוצר בבינה מלאכותית.", img: "video-hobby", video: "hobby" } ] },
   { id: "video", name: "וידאו", lead: "סרטונים שמספרים סיפור.", works: [
