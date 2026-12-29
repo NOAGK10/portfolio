@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg";
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, ease = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, mix = (a, b, t) => a + (b - a) * t;
-const room = id => ROOMS.find(r => r.id === id), full = r => r.stage || r.works.length > 0;
+const room = id => ROOMS.find(r => r.id === id), full = r => r.stage || r.stills || r.works.length > 0;
 
 $("#main").insertAdjacentHTML("beforeend", SCENES.map(s => { const r = room(s.id); return `
 <section class="scene" id="s-${s.id}"><div class="pin">
@@ -11,7 +11,7 @@ $("#main").insertAdjacentHTML("beforeend", SCENES.map(s => { const r = room(s.id
     <p class="real">${s.real}</p><h2><span>${s.dream}</span></h2>
     <button class="stop" aria-label="להפוך לחלום"></button>
   </div>
-  <div class="what"><h3>${r.name}</h3><p>${r.lead}</p><a class="go" href="#${full(r) ? s.id : "contact"}">${r.stage ? "להדליק את הבמה" : full(r) ? "לעבודות" : "דברו איתי"}</a></div>
+  <div class="what"><h3>${r.name}</h3><p>${r.lead}</p><a class="go" href="#${full(r) ? s.id : "contact"}">${r.stage ? "להדליק את הבמה" : r.stills ? "להפקות" : full(r) ? "לעבודות" : "דברו איתי"}</a></div>
 </div></section>`; }).join(""));
 
 /* ---------- קו שהופך לקו ---------- */
@@ -69,14 +69,18 @@ scenes.forEach(s => s.stop.onclick = () => goTo(s, s.el.classList.contains("drea
 
 /* ---------- תיק עבודות ---------- */
 const box_ = $("#case"), site = $("#site");
-const work = w => {
+const by = c => c ? `<p class="by">${c}</p>` : "";
+const work = (w, c) => {
   const go = w.link ? `href="${w.link}" target="_blank" rel="noopener"` : "", film = w.link?.includes("youtube"), tri = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg>`, pic = w.img ? `<img src="../images/${w.img}.jpg" alt="${film ? "תמונה מתוך" : w.img.startsWith("graphic") ? "עיצוב" : "צילום מסך"}: ${w.t}">${film ? `<b class="play">${tri}</b>` : ""}` : tri, cls = `shot${w.img ? "" : " plain"}`;
   return `<article class="work">${w.video ? `<div class="shot"><video controls preload="none" playsinline poster="../images/${w.img}.jpg" src="../videos/${w.video}.mp4" aria-label="${w.t}"></video></div>` : go ? `<a class="${cls}" ${go} tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="${cls}">${pic}</div>`}
-  <div><h3>${w.t}</h3><p>${w.d}</p>${go ? `<a class="live" ${go}>${w.go || (film ? "לצפייה בסרטון" : "לאתר החי")}</a>` : ""}</div></article>`;
+  <div><h3>${w.t}</h3><p>${w.d}</p>${by(c)}${go ? `<a class="live" ${go}>${w.go || (film ? "לצפייה בסרטון" : "לאתר החי")}</a>` : ""}</div></article>`;
 };
-const works = l => `<div class="works${l.length === 1 ? " one" : ""}${l.some(w => w.video) ? " film" : ""}" style="${l.length === 3 ? "--n:var(--three,3)" : ""}">${l.map(work).join("")}</div>`;
-const star = w => `<section class="star"><div class="screen"><video preload="none" playsinline poster="../images/${w.img}.jpg" src="../videos/${w.video}.mp4" aria-label="${w.t}"></video><button class="start" aria-label="לצפייה: ${w.t}"><b class="play"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg></b></button></div><h3>${w.t}</h3><p>${w.d}</p></section>`;
+const works = (l, c) => !l.length ? "" : `<div class="works${l.length === 1 ? " one" : ""}${l.some(w => w.video) ? " film" : ""}" style="${l.length === 3 ? "--n:var(--three,3)" : ""}">${l.map(w => work(w, c)).join("")}</div>`;
+const star = (w, c) => `<section class="star"><div class="screen"><video preload="none" playsinline poster="../images/${w.img}.jpg" src="../videos/${w.video}.mp4" aria-label="${w.t}"></video><button class="start" aria-label="לצפייה: ${w.t}"><b class="play"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10L88 50L22 90Z"/></svg></b></button></div><h3>${w.t}</h3><p>${w.d}</p>${by(c)}</section>`;
 const women = l => `<section class="women"><h3>לנשים בלבד</h3><p>את הסרטונים האלה אני שולחת לנשים, בפנייה אישית.</p><ul>${l.map(w => `<li><b>${w.t}</b>${w.d ? `<span>${w.d}</span>` : ""}<a href="https://wa.me/972548569820?text=${encodeURIComponent(`שלום נעה, אשמח לצפות בסרטון "${w.t}"`)}" target="_blank" rel="noopener" aria-label="לבקשת צפייה: ${w.t}">לבקשת צפייה</a></li>`).join("")}</ul></section>`;
+const says = ([a, b, c]) => `<section class="says"><p>${a}</p><p><b>${b}</b> <b class="mine">${c}</b></p></section>`;
+const still = (f, t) => f.startsWith("lock-") ? `<a class="lock" href="https://wa.me/972548569820?text=${encodeURIComponent(`שלום נעה, אשמח לראות את התמונות מ"${t}"`)}" target="_blank" rel="noopener" aria-label="${t}: לנשים בלבד, בקשו ממני בפרטי"><img src="../images/${f}.jpg" alt="" loading="lazy"><span><b>לנשים בלבד</b>בקשו ממני בפרטי</span></a>` : `<img src="../images/${f}.jpg" alt="מתוך: ${t}" loading="lazy">`;
+const stills = r => `<section class="stills"><div>${r.stills.map(([f, t]) => still(f, t)).join("")}</div></section>${r.also ? `<section class="also"><h3>הפקות שהשתתפתי בהן</h3>${r.also.map(w => `<h4>${w.t}<span>${w.d}</span></h4><div style="--k:${w.s.length}">${w.s.map(f => still(f, w.t)).join("")}</div>`).join("")}</section>` : ""}<section class="more"><p>${r.more.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</p></section>`;
 const stage = () => `<div class="stage">${[2, 1, 0, -1, -2].map((a, i) => `<button class="lamp${i % 2 ? "" : " on"}" style="--a:${a * 9}deg" aria-pressed="${i % 2 === 0}" aria-label="פנס ${i + 1}"></button>`).join("")}</div>`;
 let from = null, was = 0;
 function route() {
@@ -91,7 +95,7 @@ function route() {
   }
   was = i; const r = room(SCENES[i].id), n = [...SCENES.slice(i + 1), ...SCENES.slice(0, i)].find(s => full(room(s.id))); from = scenes[i].el.querySelector(".go");
   box_.innerHTML = `<header class="bar"><a class="back" href="#back">חזרה לחלום</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></header>
-    <div class="head"><h2 id="caseTitle" tabindex="-1">${r.name}</h2><p class="lead">${r.lead}</p></div>${r.works.filter(w => w.star).map(star).join("")}${r.stage ? stage() : works(r.works.filter(w => !w.star))}${r.women ? women(r.women) : ""}
+    <div class="head"><h2 id="caseTitle" tabindex="-1">${r.name}</h2><p class="lead">${r.lead}</p></div>${r.says ? says(r.says) : ""}${r.works.filter(w => w.star).map(w => star(w, r.credit)).join("")}${r.stage ? stage() : works(r.works.filter(w => !w.star), r.credit)}${r.stills ? stills(r) : ""}${r.women ? women(r.women) : ""}
     <footer><a href="https://wa.me/972548569820" target="_blank" rel="noopener">יש לכם חלום? דברו איתי</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></footer>`;
   box_.hidden = false; box_.scrollTop = 0; box_.offsetWidth; box_.classList.add("open"); site.inert = true; document.documentElement.style.overflow = "hidden";
   $("#caseTitle").focus({ preventScroll: true });
