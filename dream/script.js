@@ -98,7 +98,7 @@ function route() {
   was = i; const r = room(SCENES[i].id), n = [...SCENES.slice(i + 1), ...SCENES.slice(0, i)].find(s => full(room(s.id))); from = scenes[i].el.querySelector(".go");
   box_.innerHTML = `<header class="bar"><a class="back" href="#back">חזרה לחלום</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></header>
     <div class="head"><h2 id="caseTitle" tabindex="-1">${r.name}</h2><p class="lead">${r.lead}</p></div>${r.says ? says(r.says) : ""}${r.works.filter(w => w.star).map(w => star(w, r.credit)).join("")}${r.stage ? stage() : works(r.works.filter(w => !w.star), r.credit)}${r.stills ? stills(r) : ""}${r.women ? women(r.women) : ""}
-    <footer><a href="https://wa.me/972548569820" target="_blank" rel="noopener">יש לכם חלום? דברו איתי</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></footer>`;
+    <footer><a href="https://wa.me/972548569820" target="_blank" rel="noopener">יש לכם חלום? דברו איתי</a><a href="cv.html">קורות חיים</a><a href="#${n.id}">הבא: ${room(n.id).name}</a></footer>`;
   box_.hidden = false; box_.scrollTop = 0; box_.offsetWidth; box_.classList.add("open"); site.inert = true; document.documentElement.style.overflow = "hidden";
   $("#caseTitle").focus({ preventScroll: true });
 }
